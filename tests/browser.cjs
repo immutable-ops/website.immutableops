@@ -18,7 +18,15 @@ const fs = require("node:fs");
       await page.setViewportSize({ width, height: 900 });
       for (const file of [320, 1440].includes(width)
         ? pages
-        : ["index.html", "assessments.html", "consultation.html"]) {
+        : [
+            "index.html",
+            "assessments.html",
+            "consultation.html",
+            "tools.html",
+            "products.html",
+            "tool-assets.html",
+            "tool-sla.html",
+          ]) {
         await go(file);
         await page.evaluate(() => document.fonts.ready);
         const fit = await page.evaluate(
@@ -74,6 +82,7 @@ const fs = require("node:fs");
     assert.equal(await page.inputValue("[name=topic]"), "ai");
     assert.match(await page.innerText("#mode"), /draft/);
     await require("./booking.cjs")(page);
+    await require("./tools.cjs")(page, go);
     assert.deepEqual(errors, []);
     console.log(
       "Navigation, theme, filters, assessments, downloads and topic routing passed",

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disaster recovery plan generator | ImmutableOps</title>
+<meta name="description" content="Create a recovery checklist with objectives, dependencies and return criteria."><link rel="canonical" href="https://immutableops.io/tool-dr-plan">
+
+<link rel="describedby" type="text/plain" href="llms.txt" title="Site guide">
+<link rel="describedby" type="application/json" href="services.json" title="Service catalogue">
+<meta property="og:site_name" content="ImmutableOps">
+<meta property="og:type" content="website"><meta property="og:title" content="Disaster recovery plan generator | ImmutableOps">
+<meta property="og:description" content="Create a recovery checklist with objectives, dependencies and return criteria."><meta property="og:url" content="https://immutableops.io/tool-dr-plan">
+<meta property="og:image" content="https://immutableops.io/assets/site/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/brand/emblem.svg"><link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/site/tools.css"><script defer src="assets/site/tools.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://immutableops.io/#organization","name":"ImmutableOps","url":"https://immutableops.io/","logo":"https://immutableops.io/assets/brand/emblem.png","email":"info@immutableops.io","address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"},"contactPoint":{"@type":"ContactPoint","contactType":"Enquiries","email":"info@immutableops.io","url":"https://immutableops.io/consultation"},"sameAs":["https://github.com/immutable-ops","https://x.com/immutableopsltd"]},{"@type":"WebSite","@id":"https://immutableops.io/#website","url":"https://immutableops.io/","name":"ImmutableOps","publisher":{"@id":"https://immutableops.io/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://immutableops.io/tool-dr-plan#page","url":"https://immutableops.io/tool-dr-plan","name":"Disaster recovery plan generator","description":"Create a recovery checklist with objectives, dependencies and return criteria.","inLanguage":"en","isPartOf":{"@id":"https://immutableops.io/#website"},"publisher":{"@id":"https://immutableops.io/#organization"},"mainEntity":{"@type":"WebApplication","name":"Disaster recovery plan generator","url":"https://immutableops.io/tool-dr-plan","description":"Create a recovery checklist with objectives, dependencies and return criteria.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"provider":{"@id":"https://immutableops.io/#organization"}}}]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
+<script defer src="assets/site/config.js"></script><script defer src="assets/site/app.js"></script>
+</head><body id="home">
+
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><img src="assets/brand/immutableops.svg" width="779" height="100" alt="ImmutableOps"></a>
+<button hidden id="menu" aria-expanded="false" aria-controls="links" aria-label="Toggle navigation">☰</button>
+<nav id="links" aria-label="Main"><a class="" href="index.html#services">Services</a><a class="" href="industries.html">Industries</a><a class="" href="cases.html">Case studies</a><a class="" href="insights.html">Insights</a><a class="" href="tools.html">Free tools</a><a class="" href="products.html">Products</a><a class="" href="index.html#about">About</a><a class="mobile" href="consultation.html">Request a consultation</a></nav>
+<button hidden id="theme" aria-label="Dark mode" aria-pressed="false">☾</button>
+<a class="button" href="consultation.html">Request a consultation</a>
+
+</div></header>
+<main id="main"><div class="wrap block"><div class="tool-page">
+ <a class="more" href="tools.html">← All free tools</a>
+ <h1>Disaster recovery plan generator</h1><p>Create a recovery checklist with objectives, dependencies and return criteria.</p>
+ <noscript>Enable JavaScript to use this tool.</noscript>
+ <div class="workbench">
+ <form id="tool-form" data-tool="dr-plan" data-kind="Documents" autocomplete="off" inert>
+ <label><span>Service name</span><input type="text" name="input0" required maxlength="160" placeholder="Customer portal"></label><label><span>Owner</span><input type="text" name="input1" required maxlength="160" placeholder="Platform team"></label><label><span>RTO (minutes)</span><input type="number" name="input2" required min="0" max="1000000000000" step="any" value="60"></label><label><span>RPO (minutes)</span><input type="number" name="input3" required min="0" max="1000000000000" step="any" value="15"></label><label><span>Critical dependencies</span><textarea name="input4" required rows="3" maxlength="1600" placeholder="Identity, DNS, database and messaging"></textarea></label><label><span>Recovery sequence</span><textarea name="input5" required rows="3" maxlength="1600" placeholder="Restore the database, then bring up the API."></textarea></label><label><span>Validation criteria</span><textarea name="input6" required rows="3" maxlength="1600" placeholder="Complete a synthetic transaction and reconcile the reference."></textarea></label><label><span>Stop and failback conditions</span><textarea name="input7" required rows="3" maxlength="1600" placeholder="Stop for inconsistent records. Return only after reconciliation."></textarea></label>
+ <p id="tool-error" role="alert"></p>
+ <div class="actions"><button type="submit" class="button">Generate document →</button><button type="reset">Reset</button></div></form>
+ <aside><div class="tool-label"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h10l4 4v16H5zM14 2v6h5M9 12h6M9 16h6"/></svg><small>Results</small></div>
+ <dl aria-live="polite" id="result" tabindex="-1"></dl><div id="register-rows"></div>
+ <a class="more" id="download" hidden>Download report (.txt) ↓</a>
+ <p class="assumption">This is a working draft. Validate it with the service owner in a controlled recovery exercise.</p>
+ <p>Processed locally. Download your work before leaving this page. Avoid entering confidential details.</p></aside>
+ </div></div></div>
+<section id="contact" class="block"><div class="wrap"><img src="assets/brand/immutableops-white.svg" alt="ImmutableOps" width="234" height="30">
+<h2>Talk to an engineer</h2><p>Tell us what you’re running and where you need help.</p><a class="button" href="consultation.html">Request a consultation ↗</a></div></section>
+</main><footer class="wrap bar"><a href="index.html"><img src="assets/brand/emblem.svg" alt="ImmutableOps home" width="52" height="50"></a>
+© ImmutableOps · Nairobi, Kenya
+<a href="mailto:info@immutableops.io">info@immutableops.io</a>
+<a href="immutableops-profile.pdf" download>Company profile ↓</a><a href="https://github.com/immutable-ops">GitHub ↗</a><a href="https://x.com/immutableopsltd">X ↗</a><a href="privacy.html">Privacy</a><a href="#home">Back to top ↑</a></footer></body></html>

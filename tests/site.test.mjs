@@ -1,3 +1,4 @@
+import { tools } from "../src/toolkit.mjs";
 import { localFile } from "../src/discovery.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -9,7 +10,7 @@ test("published routes, metadata, local assets and anchors", () => {
   const pages = [
     ...readFileSync("sitemap.xml", "utf8").matchAll(/<loc>(.*?)<\/loc>/g),
   ];
-  assert.equal(pages.length, 19);
+  assert.equal(pages.length, 21 + tools.length);
   for (const [, url] of pages) {
     const file = localFile(url);
     const html = readFileSync(file, "utf8");

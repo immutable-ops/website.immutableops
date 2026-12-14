@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kubernetes sizing calculator | ImmutableOps</title>
+<meta name="description" content="Estimate how many nodes can fit your pods with enough spare capacity for a node failure."><link rel="canonical" href="https://immutableops.io/tool-kubernetes">
+
+<link rel="describedby" type="text/plain" href="llms.txt" title="Site guide">
+<link rel="describedby" type="application/json" href="services.json" title="Service catalogue">
+<meta property="og:site_name" content="ImmutableOps">
+<meta property="og:type" content="website"><meta property="og:title" content="Kubernetes sizing calculator | ImmutableOps">
+<meta property="og:description" content="Estimate how many nodes can fit your pods with enough spare capacity for a node failure."><meta property="og:url" content="https://immutableops.io/tool-kubernetes">
+<meta property="og:image" content="https://immutableops.io/assets/site/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/brand/emblem.svg"><link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/site/tools.css"><script defer src="assets/site/tools.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://immutableops.io/#organization","name":"ImmutableOps","url":"https://immutableops.io/","logo":"https://immutableops.io/assets/brand/emblem.png","email":"info@immutableops.io","address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"},"contactPoint":{"@type":"ContactPoint","contactType":"Enquiries","email":"info@immutableops.io","url":"https://immutableops.io/consultation"},"sameAs":["https://github.com/immutable-ops","https://x.com/immutableopsltd"]},{"@type":"WebSite","@id":"https://immutableops.io/#website","url":"https://immutableops.io/","name":"ImmutableOps","publisher":{"@id":"https://immutableops.io/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://immutableops.io/tool-kubernetes#page","url":"https://immutableops.io/tool-kubernetes","name":"Kubernetes sizing calculator","description":"Estimate how many nodes can fit your pods with enough spare capacity for a node failure.","inLanguage":"en","isPartOf":{"@id":"https://immutableops.io/#website"},"publisher":{"@id":"https://immutableops.io/#organization"},"mainEntity":{"@type":"WebApplication","name":"Kubernetes sizing calculator","url":"https://immutableops.io/tool-kubernetes","description":"Estimate how many nodes can fit your pods with enough spare capacity for a node failure.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"provider":{"@id":"https://immutableops.io/#organization"}}}]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
+<script defer src="assets/site/config.js"></script><script defer src="assets/site/app.js"></script>
+</head><body id="home">
+
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><img src="assets/brand/immutableops.svg" width="779" height="100" alt="ImmutableOps"></a>
+<button hidden id="menu" aria-expanded="false" aria-controls="links" aria-label="Toggle navigation">☰</button>
+<nav id="links" aria-label="Main"><a class="" href="index.html#services">Services</a><a class="" href="industries.html">Industries</a><a class="" href="cases.html">Case studies</a><a class="" href="insights.html">Insights</a><a class="" href="tools.html">Free tools</a><a class="" href="products.html">Products</a><a class="" href="index.html#about">About</a><a class="mobile" href="consultation.html">Request a consultation</a></nav>
+<button hidden id="theme" aria-label="Dark mode" aria-pressed="false">☾</button>
+<a class="button" href="consultation.html">Request a consultation</a>
+
+</div></header>
+<main id="main"><div class="wrap block"><div class="tool-page">
+ <a class="more" href="tools.html">← All free tools</a>
+ <h1>Kubernetes sizing calculator</h1><p>Estimate how many nodes can fit your pods with enough spare capacity for a node failure.</p>
+ <noscript>Enable JavaScript to use this tool.</noscript>
+ <div class="workbench">
+ <form id="tool-form" data-tool="kubernetes" data-kind="Infrastructure" autocomplete="off" inert>
+ <label><span>Total pod replicas</span><input type="number" name="input0" required min="1" max="1000000" step="1" value="36"></label><label><span>CPU per pod (millicores)</span><input type="number" name="input1" required min="1" max="1000000" step="1" value="500"></label><label><span>Memory per pod (MiB)</span><input type="number" name="input2" required min="1" max="1000000" step="1" value="1024"></label><label><span>Allocatable CPU per node (cores)</span><input type="number" name="input3" required min="0.001" max="1000000000000" step="any" value="4"></label><label><span>Allocatable memory per node (MiB)</span><input type="number" name="input4" required min="1" max="1000000" step="1" value="8192"></label><label><span>Pod limit per node</span><input type="number" name="input5" required min="1" max="1000000" step="1" value="110"></label><label><span>Spare nodes</span><input type="number" name="input6" required min="0" max="1000000" step="1" value="1"></label>
+ <p id="tool-error" role="alert"></p>
+ <div class="actions"><button type="submit" class="button">Calculate →</button><button type="reset">Reset</button></div></form>
+ <aside><div class="tool-label"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7l10 5 10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><small>Results</small></div>
+ <dl aria-live="polite" id="result" tabindex="-1"></dl><div id="register-rows"></div>
+ <a class="more" id="download" hidden>Download report (.txt) ↓</a>
+ <p class="assumption">Assumes identical pods and nodes. Use capacity after system reservations. Check affinity, placement zones and storage constraints separately.</p>
+ <p>Processed locally. Download your work before leaving this page. Avoid entering confidential details.</p></aside>
+ </div></div></div>
+<section id="contact" class="block"><div class="wrap"><img src="assets/brand/immutableops-white.svg" alt="ImmutableOps" width="234" height="30">
+<h2>Talk to an engineer</h2><p>Tell us what you’re running and where you need help.</p><a class="button" href="consultation.html">Request a consultation ↗</a></div></section>
+</main><footer class="wrap bar"><a href="index.html"><img src="assets/brand/emblem.svg" alt="ImmutableOps home" width="52" height="50"></a>
+© ImmutableOps · Nairobi, Kenya
+<a href="mailto:info@immutableops.io">info@immutableops.io</a>
+<a href="immutableops-profile.pdf" download>Company profile ↓</a><a href="https://github.com/immutable-ops">GitHub ↗</a><a href="https://x.com/immutableopsltd">X ↗</a><a href="privacy.html">Privacy</a><a href="#home">Back to top ↑</a></footer></body></html>
