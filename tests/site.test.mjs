@@ -156,6 +156,22 @@ test("Cloudflare Markdown negotiation respects explicit media preferences", asyn
       },
       next: async () => new Response("HTML"),
     });
+  const catalog = JSON.parse(readFileSync("services.json", "utf8"));
+  for (const service of catalog.services) {
+    const response = await get("text/markdown", new URL(service.url).pathname);
+    assert.equal(
+      response.headers.get("content-location"),
+      new URL(service.markdown).pathname,
+    );
+    assert.equal(
+      await response.text(),
+      readFileSync(new URL(service.markdown).pathname.slice(1), "utf8"),
+    );
+  }
+  assert.equal(
+    await (await get("text/markdown", "/")).text(),
+    readFileSync("llms.txt", "utf8"),
+  );
   const md = await get("text/markdown");
   assert.match(md.headers.get("content-type"), /^text\/markdown/);
   assert.equal(md.headers.get("vary"), "Accept");

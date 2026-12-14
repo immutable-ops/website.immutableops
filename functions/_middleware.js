@@ -1,11 +1,6 @@
 // Cloudflare Pages only. Other hosts can use the static Markdown links.
-import catalog from "../services.json" with { type: "json" };
-const pages = new Map(
-  catalog.services.map((s) => [
-    new URL(s.url).pathname,
-    new URL(s.markdown).pathname,
-  ]),
-);
+import routes from "../src/markdown-routes.js";
+const pages = new Map(Object.entries(routes));
 pages.set("/", "/llms.txt");
 function prefersMarkdown(header) {
   const weights = new Map();
