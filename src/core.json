@@ -1,0 +1,38 @@
+[
+  [
+    "M3 6l7 6-7 6m10 0h8",
+    "DevSecOps as a Service",
+    "Catch security issues before deployment with automated checks on every code change.",
+    "We add code and dependency scans to your CI/CD pipeline and help your team decide which findings should block a release."
+  ],
+  [
+    "M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5m-10 5v10",
+    "Kubernetes management",
+    "Get help designing your first cluster or hand over day-to-day production operations.",
+    "We advise on cluster architecture, help teams deploy workloads and provide ongoing support for production Kubernetes environments."
+  ],
+  [
+    "M6 19a5 5 0 0 1 0-10 7 7 0 0 1 14 2 4 4 0 0 1-1 8Z",
+    "Cloud consulting",
+    "Plan a cloud migration and adapt applications to scale as demand changes.",
+    "We assess application dependencies, plan the order of migration and help build cloud-native services with automated deployments."
+  ],
+  [
+    "M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6",
+    "Fraud management system deployment",
+    "Connect your fraud platform to live transaction data so analysts can review suspicious activity in one place.",
+    "We map transaction fields, integrate alert queues and test detection rules against sample transactions before a phased rollout."
+  ],
+  [
+    "M12 2a10 10 0 1 0 .01 0 M16 8l-3 5-5 3 3-5Z",
+    "Fractional technology consulting",
+    "Get senior technology advice on a part-time basis when your team needs help making decisions.",
+    "We work with your leadership team to prioritise investments, compare vendors and turn business goals into a technology roadmap."
+  ],
+  [
+    "M5 5h14v14H5Z M9 9h6v6H9Z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3",
+    "AI strategy development",
+    "Decide where AI can improve your operations and how to measure the value of a pilot.",
+    "We assess data readiness and privacy risks, rank use cases by cost and expected benefit, and define success criteria for your first pilot."
+  ]
+]

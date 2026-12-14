@@ -1,12 +1,42 @@
-# website.immutableops
-website for immutableops.io
+# ImmutableOps website
 
-## Local preview
+Static GitHub Pages site with an optional Node API. The root HTML files are generated and committed so they can also be opened directly. Use Node 24.12+ and npm. No runtime packages are needed to serve the pages.
 
-Open index.html directly or run `python3 -m http.server 8080 --bind 127.0.0.1` from this directory and visit http://127.0.0.1:8080/.
+## Edit and verify
 
-The homepage uses assets/site/ with local Manrope font files and the original branding from assets/images/. No build step is required. Contact links open the visitor's email application.
+- Edit the shared layout and page copy in `src/build.mjs`, services in `src/core.json` and `src/content.mjs`, and questions in `src/assessments.mjs`. The opening animation and company text live in `src/intro.html` and `src/about.html`.
+- Edit behaviour, theme and motion in `assets/site/app.js` and `assets/site/site.css`. The compressed wordmarks come from the original PNGs. Refresh `assets/site/share.png` if the brand or headline changes.
+- Review the six specialist offerings and technology examples before publishing. The four scenarios are fictional. Only add customer logos, quotes or case histories after confirming accuracy and permission. Original assets remain in Git.
 
-Before publishing, check the mobile menu, service disclosures and email links. Keep CNAME unchanged. To roll back a release, redeploy the previous Git revision.
+```sh
+npm ci --ignore-scripts
+npm run build
+npm test
+npx playwright install --only-shell chromium
+npm run test:browser
+node src/package.mjs
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
 
-The 1.8-second homepage intro uses the original logo-2.png. Pointer, scroll or keyboard input dismisses it. Fragment links, reduced motion and disabled JavaScript bypass it. Check these paths when changing the intro.
+Packaging expects a fresh `dist` directory. Move an existing build aside before repackaging. Visit http://127.0.0.1:8080/ and check the logo reveal, reduced motion, keyboard access, reports, service links and contact flow. Tests use local synthetic data. No live customer requests are submitted.
+
+## Release and rollback
+
+Use GitHub Pages with GitHub Actions as the publishing source. Verify the custom domain immutableops.io, DNS, HTTPS and environment protection before merging. The workflow checks generated files, internal links, API behaviour and Chromium interactions. Only main can deploy. The artifact includes the sitemap pages and their referenced assets, excluding server code, tests and unused files. Keep CNAME unchanged.
+
+After deployment, verify the canonical domain, mobile menu, direct service URLs, sitemap and consultation form. Revert the release commit through a reviewed change and rerun the workflow to roll back. The previous static site requires no database migration.
+
+## Optional booking and analytics service
+
+With `assets/site/config.js` left blank, the form prepares an email for the visitor to send. There are no reservations, tracking calls or external scripts. The assessment tool computes scores locally and creates a plain text report without sending answers to the API.
+
+The optional service is for a single operator using a dedicated appointment schedule. It has no calendar integration, mail delivery, dashboard or automatic reminders. The operator must monitor the inbox, send meeting details and keep offered times free in their calendar. Do not enable it without staffing that process.
+
+1. Use a separate host with TLS, a restricted service account, and an encrypted persistent volume outside any web root. Run from the same release as the website. Only expose the three API routes. Proxy to loopback, overwrite X-Real-IP with the trusted client address, cap request bodies at 4 KB, rate-limit upstream and disable body logging.
+2. Set `SITE_ORIGIN=https://immutableops.io` and `INBOX_DB` to an absolute private SQLite file path. Set `SLOTS` to comma-separated future start times in Nairobi time using YYYY-MM-DDTHH:mm. Offer only non-overlapping slots and restart to change availability. Run `node src/api.mjs` under supervision. Node's built-in SQLite interface is experimental in some supported releases.
+3. Verify `GET /slots` with the configured Origin. Set `window.immutableApi` in `assets/site/config.js` to the HTTPS API origin without a trailing slash and deploy. Test one synthetic reservation and a competing request. An unavailable API at page load falls back to email. If a submission times out, check the inbox before retrying.
+4. Limit database access to authorised operators. Check new requests with `sqlite3 -readonly "$INBOX_DB" 'SELECT reference,datetime(created/1000,"unixepoch"),topic,slot FROM requests ORDER BY created DESC LIMIT 20'`. Read contact details only in the protected operator environment. For daily counts use `SELECT day,page,views FROM totals ORDER BY day DESC;`. Counts are page loads, not unique people. Check service errors, rejected requests, available slots, disk usage and pending enquiries routinely.
+5. Set a retention schedule, confirm the privacy notice, test encrypted backups and restore into an isolated location. A unique slot prevents double booking in this database. Removing a reservation reopens the slot if it remains in SLOTS. Remove the time from configuration first when closing it. Reconcile accepted bookings before restoring a backup or moving hosts. Do not run independent replicas.
+6. For rollback, clear the public API setting and redeploy the static site. Keep the inbox available to the operator for existing appointments. Stop the public API after clients have switched over.
+
+The honeypot, origin validation and short-lived rate limits reduce basic spam. They cannot establish visitor identity. Add email verification before accepting high-demand reservations. The anonymous counter only stores a date, allowlisted path and count. Proxy and provider logs need their own retention controls.
