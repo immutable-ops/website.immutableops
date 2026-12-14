@@ -1,0 +1,208 @@
+.tool-intro,
+.counts,
+.tool-label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.tool-intro,
+.counts {
+  justify-content: space-between;
+}
+.tool-intro > div {
+  max-width: 735px;
+}
+.tool-intro {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.tool-intro h1,
+.tool-page h1 {
+  margin: 16px 0;
+  font-size: clamp(36px, 4.6vw, 64px);
+}
+.tool-intro p,
+.tool-page > p {
+  max-width: 62ch;
+  margin-bottom: 0;
+}
+.tool-intro .button {
+  white-space: nowrap;
+}
+.tool-filters {
+  margin: 30px 0 24px;
+}
+.search-box {
+  flex: 0 0 29%;
+  font-weight: 800;
+}
+.counts {
+  color: var(--muted);
+  font-size: 14px;
+}
+.counts button,
+.workbench button[type="reset"],
+.workbench details button {
+  color: var(--accent);
+}
+.library {
+  margin-top: 14px;
+}
+.library article {
+  padding: 0;
+}
+.library article > a {
+  padding: 27px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  border-radius: 16px;
+}
+.library article p {
+  font-weight: 500;
+}
+.library article span {
+  margin-top: auto;
+  font-size: 15px;
+}
+.library h2,
+.previews h2 {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+  margin-top: 24px;
+}
+.tool-label svg {
+  background: var(--panel);
+  width: 46px;
+  height: 46px;
+  padding: 9px;
+  border-radius: 13px;
+}
+.tool-label small,
+.previews small {
+  font-size: 11px;
+}
+.previews small {
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: var(--panel);
+}
+.crosslink {
+  margin-top: 32px;
+}
+.tool-page {
+  max-width: 1060px;
+  margin: auto;
+}
+.tool-page .more {
+  padding-top: 0;
+}
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 36px;
+  margin-top: 38px;
+}
+.workbench form,
+.workbench aside {
+  padding: clamp(20px, 3vw, 38px);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
+.workbench aside {
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+.workbench .tool-label svg {
+  background: var(--paper);
+}
+.workbench aside p {
+  font-size: 14px;
+}
+.workbench .assumption {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.workbench label {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+}
+.workbench label + label {
+  margin-top: 20px;
+}
+.workbench label span {
+  color: var(--ink);
+}
+.workbench :is(input, select, textarea),
+.search-box input {
+  border: 1px solid color-mix(in srgb, var(--muted) 60%, var(--paper));
+  border-radius: 9px;
+  padding: 13px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 7px;
+  font-size: 16px;
+}
+.workbench textarea {
+  resize: vertical;
+}
+.workbench #tool-error {
+  color: var(--accent);
+  font-weight: 700;
+}
+.workbench .actions {
+  margin-top: 20px;
+}
+.workbench dl {
+  margin: 26px 0;
+}
+.workbench dl:empty:after {
+  content: "Complete the fields to see your results.";
+  color: var(--muted);
+}
+.workbench dt {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 18px 0 4px;
+}
+.workbench dd {
+  font-weight: 700;
+  margin: 0;
+  white-space: pre-wrap;
+}
+.workbench form:not([data-kind="Documents"]) + aside dd:first-of-type {
+  font-size: clamp(26px, 3vw, 40px);
+  color: var(--accent);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+.workbench details p {
+  white-space: pre-wrap;
+}
+@media (max-width: 800px) {
+  .tool-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .search-box {
+    width: 100%;
+  }
+  .workbench {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .tool-filters {
+    gap: 8px;
+  }
+}
+@media (min-width: 801px) and (min-height: 850px) {
+  .workbench aside {
+    position: sticky;
+    top: 108px;
+  }
+}

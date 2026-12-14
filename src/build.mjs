@@ -1,3 +1,4 @@
+import { toolPages } from "./tool-pages.mjs";
 import { steps } from "./walkthrough.mjs";
 import {
   site,
@@ -31,7 +32,8 @@ const nav = [
   ["industries.html", "Industries"],
   ["cases.html", "Case studies"],
   ["insights.html", "Insights"],
-  ["assessments.html", "Assessments"],
+  ["tools.html", "Free tools"],
+  ["products.html", "Products"],
   ["index.html#about", "About"],
 ];
 const icon = (d) =>
@@ -42,6 +44,7 @@ function page(file, title, desc, body) {
   const home = file === "index.html";
   const url = canonical(file);
   pages.push(url);
+  const toolkit = file.startsWith("tool") || file === "products.html";
   const schema = structuredData(file, title, desc);
   const html = `<!doctype html>
 <html lang="en"><head>
@@ -56,6 +59,7 @@ ${markdownFor(url) ? `<link rel="alternate" type="text/markdown" href="${markdow
 <meta property="og:description" content="${desc}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${site}assets/site/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/brand/emblem.svg"><link rel="stylesheet" href="assets/site/site.css">
+${toolkit ? '<link rel="stylesheet" href="assets/site/tools.css"><script defer src="assets/site/tools.js"></script>' : ""}
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
 <script defer src="assets/site/config.js"></script><script defer src="assets/site/app.js"></script>
@@ -118,7 +122,7 @@ page(
 <div class="status">24/7 production support</div>
 <h1>Engineering secure, resilient and <span>intelligent systems.</span></h1>
 <p>From DevSecOps and cloud infrastructure to fraud management and AI strategy, we help organisations modernise, secure and scale their technology.</p>
-<div class="actions">${link("#services", "Explore services ↓", "button")}${link("assessments.html", "Assess readiness →", "button light")}</div></div>
+<div class="actions">${link("#services", "Explore services ↓", "button")}${link("tools.html", "Free tools →", "button light")}</div></div>
 <img class="platform" src="assets/site/platform.svg" width="640" height="540" alt=""></div></section>
 <section class="wrap ecosystem" id="client"><small>Technology ecosystem</small>
 <div class="filters">${list(technologies, ([name], i) => `<button type="button" aria-pressed="${i === 0}" data-topic="${i}">${name}</button>`)}</div>
@@ -168,6 +172,7 @@ for (const s of all) {
  <div class="actions">${button("consultation.html?service=" + s.id, "Discuss this service")}${s.assessment ? link("assessments.html#" + s.assessment, "Check readiness →", "more") : link("index.html#services", "All services →", "more")}</div>`,
   );
 }
+toolPages(page);
 function section(file, label, title, desc, content) {
   page(file + ".html", title, desc, heading(label, title, desc) + content);
 }
@@ -239,7 +244,7 @@ section(
   "privacy",
   "Privacy",
   "How this site uses data",
-  "The site stores your theme choice locally. Assessment answers stay in the page and downloads are generated on your device.",
+  "The site stores your theme choice locally. Free tool inputs and generated files are processed in your browser and are not sent to us. Assessment answers stay in the page and downloads are generated on your device.",
   `<article class="story"><h2>Contact and booking</h2><p>Email drafts only reach us when you send them. When direct submission is available, the form sends your details and request to ImmutableOps for scheduling and follow-up. Contact info@immutableops.io to request deletion.</p><h2>Site activity</h2><p>When enabled, our counters record daily totals by page and broad referral category without cookies, visitor IDs, referring URLs, query strings or assessment answers. We skip counting when Do Not Track or Global Privacy Control is active. Hosting providers may process network requests separately.</p></article>`,
 );
 writeFileSync(

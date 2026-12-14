@@ -19,7 +19,28 @@ Consultation requests: info@immutableops.io or https://immutableops.io/consultat
 - [FinOps and cloud cost optimisation](https://immutableops.io/finops): Find which workloads drive spend and where savings would affect resilience.
 - [Payments infrastructure consulting](https://immutableops.io/payments): Plan for delayed responses, duplicate messages and settlement exceptions.
 
+## Free tools
+
+- [Free tools directory](https://immutableops.io/tools): Browser-based tools and readiness assessments. No sign-in required.
+- [SLA calculator](https://immutableops.io/tool-sla): Convert an availability target into a downtime budget and check the time remaining.
+- [Downtime cost calculator](https://immutableops.io/tool-downtime): Estimate lost revenue, idle staff time and recovery costs for an outage.
+- [RTO and RPO calculator](https://immutableops.io/tool-recovery): Compare a recovery exercise with your time and data loss objectives.
+- [Kubernetes sizing calculator](https://immutableops.io/tool-kubernetes): Estimate how many nodes can fit your pods with enough spare capacity for a node failure.
+- [Cloud cost calculator](https://immutableops.io/tool-cloud-cost): Build a monthly estimate from compute hours, storage and outbound traffic.
+- [Capacity planning calculator](https://immutableops.io/tool-capacity): Forecast demand and see when your infrastructure may need more capacity.
+- [AI ROI calculator](https://immutableops.io/tool-ai-roi): Estimate first-year returns and break-even time for an AI initiative.
+- [Infrastructure cost comparison](https://immutableops.io/tool-compare): Compare two hosting options over the same operating period.
+- [Technology risk assessment](https://immutableops.io/tool-risk): Score a risk by likelihood and impact, then record who will address it.
+- [Cron expression generator](https://immutableops.io/tool-cron): Build a five-field cron schedule and check the next five runs in UTC.
+- [Incident report generator](https://immutableops.io/tool-incident): Turn an outage timeline into a structured incident report and follow-up plan.
+- [Disaster recovery plan generator](https://immutableops.io/tool-dr-plan): Create a recovery checklist with objectives, dependencies and return criteria.
+- [Architecture decision record](https://immutableops.io/tool-decision): Capture the context, options and consequences of an engineering decision.
+- [Batch job register](https://immutableops.io/tool-batch): Build a CSV inventory of scheduled jobs, owners and failure responses.
+- [IT asset register](https://immutableops.io/tool-assets): Track technology assets, ownership, criticality and review dates in a CSV.
+
 ## Resources
+
+- [Upcoming products](https://immutableops.io/products): OpsAssess, OpsAudit, OpsDR, OpsWatch, OpsPulse, OpsCost, OpsRunbook, OpsIncident, OpsReconcile, OpsAI. Launching soon. These products are not currently available.
 
 - [Company profile](https://immutableops.io/immutableops-profile.pdf): Two-page overview of our engineering and advisory services.
 - [Company and services](https://immutableops.io/): Our background and engineering services.

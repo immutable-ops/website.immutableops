@@ -1,3 +1,4 @@
+import { tools, products } from "./toolkit.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { services, specialties, industries, insights } from "./content.mjs";
 
@@ -65,7 +66,13 @@ export function structuredData(file, title, description) {
   const type =
     file === "consultation.html"
       ? "ContactPage"
-      : ["cases.html", "insights.html", "industries.html"].includes(file)
+      : [
+            "cases.html",
+            "insights.html",
+            "industries.html",
+            "tools.html",
+            "products.html",
+          ].includes(file)
         ? "CollectionPage"
         : "WebPage";
   const page = {
@@ -93,6 +100,27 @@ export function structuredData(file, title, description) {
           itemOffered: serviceEntity(s),
         })),
       },
+    };
+  } else if (file === "tools.html") {
+    page.mainEntity = {
+      "@type": "ItemList",
+      itemListElement: tools.map((t, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: t.title,
+        url: site + "tool-" + t.id,
+      })),
+    };
+  } else if (file.startsWith("tool-")) {
+    page.mainEntity = {
+      "@type": "WebApplication",
+      name: title,
+      url,
+      description,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Web browser",
+      isAccessibleForFree: true,
+      provider,
     };
   } else if (service) {
     const entity = serviceEntity(service);
@@ -140,7 +168,14 @@ ${contact}`;
 
 ${catalog.map((s) => `- [${s.name}](${s.url}): ${s.summary}`).join("\n")}
 
+## Free tools
+
+- [Free tools directory](${site}tools): Browser-based tools and readiness assessments. No sign-in required.
+${tools.map((t) => `- [${t.title}](${site}tool-${t.id}): ${t.description}`).join("\n")}
+
 ## Resources
+
+- [Upcoming products](${site}products): ${products.map((p) => p[0]).join(", ")}. Launching soon. These products are not currently available.
 
 - [Company profile](${site}immutableops-profile.pdf): Two-page overview of our engineering and advisory services.
 - [Company and services](${site}): Our background and engineering services.

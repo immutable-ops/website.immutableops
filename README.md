@@ -65,3 +65,9 @@ The company profile is committed as a public PDF. Regenerate it from the current
 For local agent clients, configure a stdio server with command `node` and the absolute path to `src/mcp.mjs` as its argument. It reads services.json, supports list_services and consultation_link and has no access to enquiries or appointment writes. No remote MCP endpoint is exposed.
 
 After release check `node tests/discovery.mjs --live`, the profile download, a service walkthrough and the contact page. On Pages Functions also check `curl -i -H 'Accept: text/markdown' https://immutableops.io/cloud` and a normal HTML visit. If routing fails, restore the prior deployment including its matching functions and clear cached pages.
+
+## Free tools and product previews
+
+The tools directory links 15 standalone utilities and the four existing self-assessments. Edit field definitions and product descriptions in `src/toolkit.mjs`, markup in `src/tool-pages.mjs` and calculations in `assets/site/tools.js`. Run `npm run build` and commit the regenerated HTML, sitemap and discovery files together. Run `npm test` and `npm run test:browser` before packaging. A change to a formula should include a worked example in `tests/tools.cjs`.
+
+The utilities require JavaScript. They run locally with no authentication or server submission. Input values are examples, not provider quotes. Reports are plain text and registers export CSV. Records live only in page memory, so download before navigating away. Cron previews use UTC. Product previews describe future plans and have no purchase or enrolment flow.
