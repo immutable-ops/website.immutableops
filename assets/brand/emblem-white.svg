@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 100" width="106" height="100" role="img" aria-label="ImmutableOps">
+  <title>ImmutableOps</title>
+
+  <g transform="translate(53 50)" fill="none" stroke="#FFFFFF">
+    <g transform="rotate(0)">
+      <path d="M-13 -37H0L15 -11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-21.36" cy="-37" r="6.45" stroke-width="4.6"/>
+    </g>
+    <g transform="rotate(60)">
+      <path d="M-13 -37H0L15 -11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-21.36" cy="-37" r="6.45" stroke-width="4.6"/>
+    </g>
+    <g transform="rotate(120)">
+      <path d="M-13 -37H0L15 -11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-21.36" cy="-37" r="6.45" stroke-width="4.6"/>
+    </g>
+    <g transform="rotate(180)">
+      <path d="M-13 -37H0L15 -11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-21.36" cy="-37" r="6.45" stroke-width="4.6"/>
+    </g>
+    <g transform="rotate(240)">
+      <path d="M-13 -37H0L15 -11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-21.36" cy="-37" r="6.45" stroke-width="4.6"/>
+    </g>
+    <g transform="rotate(300)">
+      <path d="M-13 -37H0L15 -11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-21.36" cy="-37" r="6.45" stroke-width="4.6"/>
+    </g>
+  </g>
+</svg>
