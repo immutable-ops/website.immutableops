@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering decisions in practice | ImmutableOps</title>
+<meta name="description" content="These fictional scenarios show how we would approach common problems. They describe no client engagements or measured results."><link rel="canonical" href="https://immutableops.io/cases.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Engineering decisions in practice | ImmutableOps">
+<meta property="og:description" content="These fictional scenarios show how we would approach common problems. They describe no client engagements or measured results."><meta property="og:url" content="https://immutableops.io/cases.html">
+<meta property="og:image" content="https://immutableops.io/assets/site/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/images/favicon.png"><link rel="stylesheet" href="assets/site/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Engineering decisions in practice","url":"https://immutableops.io/cases.html","description":"These fictional scenarios show how we would approach common problems. They describe no client engagements or measured results."}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
+<script defer src="assets/site/config.js"></script><script defer src="assets/site/app.js"></script>
+</head><body id="home">
+
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><img src="assets/site/wordmark.png" width="600" height="58" alt="ImmutableOps"></a>
+<button hidden id="menu" aria-expanded="false" aria-controls="links" aria-label="Toggle navigation">☰</button>
+<nav id="links" aria-label="Main"><a class="" href="index.html#services">Services</a><a class="" href="industries.html">Industries</a><a class="" href="cases.html">Case studies</a><a class="" href="insights.html">Insights</a><a class="" href="assessments.html">Assessments</a><a class="" href="index.html#about">About</a><a class="mobile" href="consultation.html">Book a consultation</a></nav>
+<button hidden id="theme" aria-label="Dark mode" aria-pressed="false">☾</button>
+<a class="button" href="consultation.html">Book a consultation</a>
+
+</div></header>
+<main id="main"><div class="wrap block"><div class="pagehead"><small>Illustrative case studies</small><h1>Engineering decisions in practice</h1><p>These fictional scenarios show how we would approach common problems. They describe no client engagements or measured results.</p></div><article class="story"><small>Payments</small><h2>When a payment times out</h2><p>A switch accepts a transfer, but its response arrives after the channel times out. A second submission could create a duplicate.</p><h3>Proposed approach</h3><p>Store the original reference, mark the outcome as pending and reconcile late responses against that record.</p><h3>How to test it</h3><p>Replay the delayed response in a test environment. Check for a single posting and a matching settlement entry.</p><a class="more" href="payments.html">Payments infrastructure consulting →</a></article><article class="story"><small>Fraud</small><h2>Rolling out a fraud engine</h2><p>A new rule generates more alerts than the operations team can investigate.</p><h3>Proposed approach</h3><p>Run the candidate rule in observation mode. Compare alerts with reviewed cases and measure handling time per queue.</p><h3>How to test it</h3><p>Agree an alert volume limit with analysts and rehearse disabling the rule before enabling live decisions.</p><a class="more" href="fraud.html">Fraud management system deployment →</a></article><article class="story"><small>Platform</small><h2>Moving a service to Kubernetes</h2><p>A team needs to move a busy API without disrupting existing clients.</p><h3>Proposed approach</h3><p>Start with one stateless endpoint. Mirror representative synthetic traffic and compare latency and error rates with the current service.</p><h3>How to test it</h3><p>Shift a small share of traffic, then rehearse returning it to the old endpoint. Verify open requests finish.</p><a class="more" href="platform.html">Kubernetes management →</a></article><article class="story"><small>AI</small><h2>Evaluating an internal assistant</h2><p>Support staff spend time searching policy documents. An inaccurate answer could lead to an incorrect escalation.</p><h3>Proposed approach</h3><p>Limit the pilot to approved documents. Require source references and route uncertain answers to a reviewer.</p><h3>How to test it</h3><p>Compare handling time, citation accuracy and escalation quality against manual search on the same questions.</p><a class="more" href="ai.html">AI strategy development →</a></article></div>
+<section id="contact" class="block"><div class="wrap"><img src="assets/site/white.png" alt="ImmutableOps" width="216" height="24">
+<h2>Talk to an engineer</h2><p>Tell us what you’re running and where you need help.</p><a class="button" href="consultation.html">Book a consultation ↗</a></div></section>
+</main><footer class="wrap bar"><a href="index.html"><img src="assets/images/logo-2.png" alt="ImmutableOps home" width="52" height="50"></a>
+© ImmutableOps · Nairobi, Kenya
+<a href="mailto:info@immutableops.io">info@immutableops.io</a>
+<a href="https://github.com/immutable-ops">GitHub ↗</a><a href="https://twitter.com/ImmutableOps">X ↗</a><a href="privacy.html">Privacy</a><a href="#home">Back to top ↑</a></footer></body></html>

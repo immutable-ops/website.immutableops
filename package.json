@@ -1,0 +1,12 @@
+{
+  "name": "immutableops-site",
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test tests/site.test.mjs",
+    "test:browser": "node tests/browser.cjs"
+  }
+}

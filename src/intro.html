@@ -1,0 +1,40 @@
+<div class="intro" aria-hidden="true">
+      <div class="orbit">
+        <img src="assets/images/logo-2.png" alt="" fetchpriority="high" />
+      </div>
+    </div>
+    <script>
+      (() => {
+        const intro = document.querySelector(".intro");
+        const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+        if (location.hash || !motion.matches) {
+          intro.remove();
+          return;
+        }
+
+        const events = new AbortController();
+        function dismiss() {
+          events.abort();
+          intro.remove();
+        }
+        for (const name of [
+          "pointerdown",
+          "keydown",
+          "wheel",
+          "scroll",
+          "pagehide",
+        ]) {
+          window.addEventListener(name, dismiss, {
+            passive: true,
+            signal: events.signal,
+          });
+        }
+        intro.addEventListener("animationend", (event) => {
+          if (event.target === intro) dismiss();
+        });
+        const emblem = intro.querySelector("img");
+        emblem.addEventListener("error", dismiss);
+        intro.classList.add("playing");
+        setTimeout(dismiss, 2200);
+      })();
+    </script>
