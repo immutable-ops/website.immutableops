@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "provider": {
+    "name": "ImmutableOps",
+    "url": "https://immutableops.io/",
+    "email": "info@immutableops.io",
+    "location": "Nairobi, Kenya"
+  },
+  "services": [
+    {
+      "name": "DevSecOps as a Service",
+      "url": "https://immutableops.io/devsecops",
+      "markdown": "https://immutableops.io/guides/devsecops.md",
+      "summary": "Catch security issues before deployment with automated checks on every code change.",
+      "approach": "We add code and dependency scans to your CI/CD pipeline and help your team decide which findings should block a release.",
+      "deliverables": "A pipeline template, release criteria and a process for recording exceptions.",
+      "engagement": "Start with a pipeline review or embed an engineer for rollout.",
+      "consultation": "https://immutableops.io/consultation?service=devsecops",
+      "assessment": "https://immutableops.io/assessments#DevSecOps"
+    },
+    {
+      "name": "Kubernetes management",
+      "url": "https://immutableops.io/platform",
+      "markdown": "https://immutableops.io/guides/platform.md",
+      "summary": "Get help designing your first cluster or hand over day-to-day production operations.",
+      "approach": "We advise on cluster architecture, help teams deploy workloads and provide ongoing support for production Kubernetes environments.",
+      "deliverables": "A reference cluster design, workload templates and an upgrade runbook.",
+      "engagement": "Choose a platform design workshop or ongoing cluster management.",
+      "consultation": "https://immutableops.io/consultation?service=platform"
+    },
+    {
+      "name": "Cloud consulting",
+      "url": "https://immutableops.io/cloud",
+      "markdown": "https://immutableops.io/guides/cloud.md",
+      "summary": "Plan a cloud migration and adapt applications to scale as demand changes.",
+      "approach": "We assess application dependencies, plan the order of migration and help build cloud-native services with automated deployments.",
+      "deliverables": "A migration sequence, cost baseline and tested rollback checklist.",
+      "engagement": "Begin with a workload assessment or plan a phased migration.",
+      "consultation": "https://immutableops.io/consultation?service=cloud",
+      "assessment": "https://immutableops.io/assessments#Cloud"
+    },
+    {
+      "name": "Fraud management system deployment",
+      "url": "https://immutableops.io/fraud",
+      "markdown": "https://immutableops.io/guides/fraud.md",
+      "summary": "Connect your fraud platform to live transaction data so analysts can review suspicious activity in one place.",
+      "approach": "We map transaction fields, integrate alert queues and test detection rules against sample transactions before a phased rollout.",
+      "deliverables": "A field mapping, integration test pack and rollout plan with analyst handover.",
+      "engagement": "Start with a vendor integration review or run a deployment pilot.",
+      "consultation": "https://immutableops.io/consultation?service=fraud",
+      "assessment": "https://immutableops.io/assessments#Fraud"
+    },
+    {
+      "name": "Fractional technology consulting",
+      "url": "https://immutableops.io/leadership",
+      "markdown": "https://immutableops.io/guides/leadership.md",
+      "summary": "Get senior technology advice on a part-time basis when your team needs help making decisions.",
+      "approach": "We work with your leadership team to prioritise investments, compare vendors and turn business goals into a technology roadmap.",
+      "deliverables": "A decision register, vendor scorecard and prioritised investment plan.",
+      "engagement": "Arrange recurring fractional CTO support or a focused architecture review.",
+      "consultation": "https://immutableops.io/consultation?service=leadership"
+    },
+    {
+      "name": "AI strategy development",
+      "url": "https://immutableops.io/ai",
+      "markdown": "https://immutableops.io/guides/ai.md",
+      "summary": "Decide where AI can improve your operations and how to measure the value of a pilot.",
+      "approach": "We assess data readiness and privacy risks, rank use cases by cost and expected benefit, and define success criteria for your first pilot.",
+      "deliverables": "A shortlist of use cases, governance checklist and measurable pilot plan.",
+      "engagement": "Run an AI strategy workshop or retain an adviser through the pilot.",
+      "consultation": "https://immutableops.io/consultation?service=ai",
+      "assessment": "https://immutableops.io/assessments#AI"
+    },
+    {
+      "name": "Site reliability engineering",
+      "url": "https://immutableops.io/sre",
+      "markdown": "https://immutableops.io/guides/sre.md",
+      "summary": "Identify where customer journeys fail and define how the team will respond.",
+      "approach": "Map user journeys to service indicators and review recurring incidents.",
+      "deliverables": "Service objectives, alert thresholds and an on-call playbook.",
+      "engagement": "Reliability review or embedded SRE coaching.",
+      "consultation": "https://immutableops.io/consultation?service=sre"
+    },
+    {
+      "name": "Technology due diligence",
+      "url": "https://immutableops.io/diligence",
+      "markdown": "https://immutableops.io/guides/diligence.md",
+      "summary": "Understand the engineering risks behind a purchase or partnership.",
+      "approach": "Review architecture, delivery history, ownership and supplier dependencies.",
+      "deliverables": "A risk register with evidence gaps and remediation priorities.",
+      "engagement": "Time-boxed independent review.",
+      "consultation": "https://immutableops.io/consultation?service=diligence"
+    },
+    {
+      "name": "Business continuity and disaster recovery",
+      "url": "https://immutableops.io/continuity",
+      "markdown": "https://immutableops.io/guides/continuity.md",
+      "summary": "Plan how to keep critical operations running during an outage.",
+      "approach": "Set recovery time and data loss targets with business owners and rehearse restoration.",
+      "deliverables": "A recovery sequence, exercise plan and evidence checklist.",
+      "engagement": "Facilitated tabletop exercise or recovery rehearsal.",
+      "consultation": "https://immutableops.io/consultation?service=continuity"
+    },
+    {
+      "name": "Observability and monitoring",
+      "url": "https://immutableops.io/observability",
+      "markdown": "https://immutableops.io/guides/observability.md",
+      "summary": "Trace a failed customer request across services without searching every log.",
+      "approach": "Connect metrics, logs and traces, then tune alerts against user impact.",
+      "deliverables": "A telemetry design, dashboard and escalation guide.",
+      "engagement": "Instrumentation sprint or alert review.",
+      "consultation": "https://immutableops.io/consultation?service=observability"
+    },
+    {
+      "name": "FinOps and cloud cost optimisation",
+      "url": "https://immutableops.io/finops",
+      "markdown": "https://immutableops.io/guides/finops.md",
+      "summary": "Find which workloads drive spend and where savings would affect resilience.",
+      "approach": "Attribute usage by team and compare cost per transaction with capacity requirements.",
+      "deliverables": "A cost allocation model, budget alerts and ranked savings opportunities.",
+      "engagement": "Cost review or monthly optimisation sessions.",
+      "consultation": "https://immutableops.io/consultation?service=finops"
+    },
+    {
+      "name": "Payments infrastructure consulting",
+      "url": "https://immutableops.io/payments",
+      "markdown": "https://immutableops.io/guides/payments.md",
+      "summary": "Plan for delayed responses, duplicate messages and settlement exceptions.",
+      "approach": "Map transaction states, review retry behaviour and rehearse reconciliation.",
+      "deliverables": "A transaction flow diagram, exception matrix and cutover checklist.",
+      "engagement": "Architecture review or integration planning workshop.",
+      "consultation": "https://immutableops.io/consultation?service=payments"
+    }
+  ]
+}

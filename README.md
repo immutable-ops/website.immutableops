@@ -40,3 +40,28 @@ The optional service is for a single operator using a dedicated appointment sche
 6. For rollback, clear the public API setting and redeploy the static site. Keep the inbox available to the operator for existing appointments. Stop the public API after clients have switched over.
 
 The honeypot, origin validation and short-lived rate limits reduce basic spam. They cannot establish visitor identity. Add email verification before accepting high-demand reservations. The anonymous counter only stores a date, allowlisted path and count. Proxy and provider logs need their own retention controls.
+
+## Search and agent discovery
+
+Run `npm run build` after editing site content. Commit the generated HTML, sitemap, llms.txt, llms-full.txt, services.json and guides together. The JSON catalogue is read-only. It describes services and links to the existing consultation flow. No agent booking API or account access is advertised.
+
+Canonical URLs use the extensionless routes served by immutableops.io. Local previews retain HTML filenames. The production host must resolve /cloud to cloud.html and equivalent routes without returning the homepage. Publish 404.html to avoid generic fallback content. The optional _headers file advertises discovery links on supporting hosts. Static HTML also links these files directly. Preserve the existing public crawler policy unless the business changes its training or search preferences.
+
+After packaging run `node tests/discovery.mjs`. After the release and any cache refresh run `node tests/discovery.mjs --live` from the matching checkout. Inspect content types, redirects and origin routing if it fails. A 200 response alone can hide an HTML fallback. Confirm the sitemap is submitted in the verified webmaster accounts. To roll back, redeploy the prior complete release including its matching metadata.
+
+## Publication settings
+
+Publish only the contents of dist on a static host supporting extensionless URLs. Use the repository workflow or a Cloudflare Pages Git build with Node 24.12+, build command `node src/build.mjs && node src/package.mjs && node tests/discovery.mjs` and output directory `dist`. Select a single production deployment source. A manual static upload does not execute Pages Functions. The repository contains a Pages middleware for explicit Markdown requests on the homepage and 12 service routes. Static uploads retain direct Markdown links.
+
+The packaging step accepts these optional public deployment variables. Set them in GitHub repository variables or the hosting build configuration. Never use private credentials here.
+
+- GOOGLE_SITE_VERIFICATION and BING_SITE_VERIFICATION contain only the public HTML verification token. Verify the property in the corresponding owner account after release and submit https://immutableops.io/sitemap.xml.
+- BOOKING_URL is an existing HTTPS public schedule. It adds a direct calendar link without sending form data to the scheduler.
+- PUBLIC_API_ORIGIN is the HTTPS origin of the staffed optional API without a trailing slash. Keep it empty for email-only contact. Use a single authoritative booking calendar. Leave SLOTS empty when using an external scheduler.
+- The optional API aggregates referral categories by day and landing page. Inspect with `SELECT day,source,SUM(views) FROM referrals GROUP BY day,source ORDER BY day DESC;`. Missing referrers cannot be attributed. No raw referrer or campaign parameters are collected.
+
+The company profile is committed as a public PDF. Regenerate it from the current catalogue using `python3 src/profile.py` with ReportLab installed and review both pages when services change. Client references and individual biographies need explicit approval before publication.
+
+For local agent clients, configure a stdio server with command `node` and the absolute path to `src/mcp.mjs` as its argument. It reads services.json, supports list_services and consultation_link and has no access to enquiries or appointment writes. No remote MCP endpoint is exposed.
+
+After release check `node tests/discovery.mjs --live`, the profile download, a service walkthrough and the contact page. On Pages Functions also check `curl -i -H 'Accept: text/markdown' https://immutableops.io/cloud` and a normal HTML visit. If routing fails, restore the prior deployment including its matching functions and clear cached pages.

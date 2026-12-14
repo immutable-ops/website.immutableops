@@ -1,3 +1,13 @@
+import { steps } from "./walkthrough.mjs";
+import {
+  site,
+  canonical,
+  structuredData,
+  overview,
+  markdownFor,
+  insightId,
+  publishDiscovery,
+} from "./discovery.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import {
   services,
@@ -10,7 +20,7 @@ import {
 import { checks } from "./assessments.mjs";
 const read = (file) => readFileSync("src/" + file, "utf8");
 const all = [...services, ...specialties];
-const site = "https://immutableops.io/";
+
 const pages = [];
 const list = (items, render) => items.map(render).join("");
 const link = (url, label, style = "") =>
@@ -28,36 +38,25 @@ const icon = (d) =>
   `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="${d}"/></svg>`;
 const heading = (tag, title, desc) =>
   `<div class="pagehead"><small>${tag}</small><h1>${title}</h1><p>${desc}</p></div>`;
-function page(file, title, desc, body, kind = "WebPage") {
+function page(file, title, desc, body) {
   const home = file === "index.html";
-  const url = site + (home ? "" : file);
+  const url = canonical(file);
   pages.push(url);
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": kind,
-    name: title,
-    url,
-    description: desc,
-    ...(kind === "Service"
-      ? {
-          provider: {
-            "@type": "Organization",
-            name: "ImmutableOps",
-            url: site,
-          },
-        }
-      : {}),
-  };
+  const schema = structuredData(file, title, desc);
   const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} | ImmutableOps</title>
 <meta name="description" content="${desc}"><link rel="canonical" href="${url}">
+${markdownFor(url) ? `<link rel="alternate" type="text/markdown" href="${markdownFor(url)}" title="${title} in Markdown">` : ""}
+<link rel="describedby" type="text/plain" href="llms.txt" title="Site guide">
+<link rel="describedby" type="application/json" href="services.json" title="Service catalogue">
+<meta property="og:site_name" content="ImmutableOps">
 <meta property="og:type" content="website"><meta property="og:title" content="${title} | ImmutableOps">
 <meta property="og:description" content="${desc}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${site}assets/site/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/brand/emblem.svg"><link rel="stylesheet" href="assets/site/site.css">
-<script type="application/ld+json">${JSON.stringify(schema)}</script>
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
 <script defer src="assets/site/config.js"></script><script defer src="assets/site/app.js"></script>
 </head><body id="home">
@@ -66,9 +65,9 @@ ${home ? read("intro.html") : ""}
 <header><div class="wrap bar">
 <a class="brand" href="index.html"><img src="assets/brand/immutableops.svg" width="779" height="100" alt="ImmutableOps"></a>
 <button hidden id="menu" aria-expanded="false" aria-controls="links" aria-label="Toggle navigation">☰</button>
-<nav id="links" aria-label="Main">${list(nav, ([href, name]) => link(href, name))}${link("consultation.html", "Book a consultation", "mobile")}</nav>
+<nav id="links" aria-label="Main">${list(nav, ([href, name]) => link(href, name))}${link("consultation.html", "Request a consultation", "mobile")}</nav>
 <button hidden id="theme" aria-label="Dark mode" aria-pressed="false">☾</button>
-${link("consultation.html", "Book a consultation", "button")}
+${link("consultation.html", "Request a consultation", "button")}
 
 </div></header>
 <main id="main">${home ? body : `<div class="wrap block">${body}</div>`}
@@ -76,12 +75,12 @@ ${
   file === "consultation.html"
     ? ""
     : `<section id="contact" class="block"><div class="wrap"><img src="assets/brand/immutableops-white.svg" alt="ImmutableOps" width="234" height="30">
-<h2>Talk to an engineer</h2><p>Tell us what you’re running and where you need help.</p>${button("consultation.html", "Book a consultation")}</div></section>`
+<h2>Talk to an engineer</h2><p>Tell us what you’re running and where you need help.</p>${button("consultation.html", "Request a consultation")}</div></section>`
 }
 </main><footer class="wrap bar"><a href="index.html"><img src="assets/brand/emblem.svg" alt="ImmutableOps home" width="52" height="50"></a>
 © ImmutableOps · Nairobi, Kenya
 <a href="mailto:info@immutableops.io">info@immutableops.io</a>
-<a href="https://github.com/immutable-ops">GitHub ↗</a><a href="https://twitter.com/ImmutableOps">X ↗</a><a href="privacy.html">Privacy</a><a href="#home">Back to top ↑</a></footer></body></html>`;
+<a href="immutableops-profile.pdf" download>Company profile ↓</a><a href="https://github.com/immutable-ops">GitHub ↗</a><a href="https://x.com/immutableopsltd">X ↗</a><a href="privacy.html">Privacy</a><a href="#home">Back to top ↑</a></footer></body></html>`;
   writeFileSync(file, html + "\n");
 }
 const illustration = (s) => `<div class="blueprint" aria-hidden="true">
@@ -95,20 +94,25 @@ ${[10, 310].map((x) => [58, 96, 134].map((y) => `<circle cx="${x}" cy="${y}" r="
 </g>
 <path transform="translate(124 60) scale(3)" d="${s.icon}" stroke-linejoin="round" stroke-linecap="round"/>
 </svg></div>`;
-const flow = (s) =>
-  `<div class="flow" aria-label="Example workflow">${list(s.flow.split("|"), (name, i) => `<div>${i === 1 ? icon(s.icon) : "<strong>0" + (i + 1) + "</strong>"}${name}</div>`)}</div>`;
+const flow = (s) => `<section class="walk" aria-label="Example workflow">
+<small>Explore the workflow</small>
+<div class="flow">${list(s.flow.split("|"), (name, i) => `<button type="button" aria-pressed="${i === 0}"><strong>0${i + 1}</strong>${name}</button>`)}</div>
+<div aria-live="polite">${list(steps[s.id], (detail, i) => `<p><b>${s.flow.split("|")[i]}</b> ${detail}</p>`)}</div>
+</section>`;
 const serviceLink = (id) =>
   link(id + ".html", all.find((s) => s.id === id).title + " →", "more");
 const cards = list(
   services,
-  (s) => `<article>${icon(s.icon)}<h3>${s.title}</h3><p>${s.summary}</p>
+  (
+    s,
+  ) => `<article>${icon(s.icon)}<h3>${link(s.id + ".html", s.title)}</h3><p>${s.summary}</p>
 <details><summary>What’s included</summary><p>${s.approach}</p><a href="mailto:info@immutableops.io?subject=${encodeURIComponent(s.title)}">Discuss this service ↗</a></details>
 ${link(s.id + ".html", "Explore service →", "more")}</article>`,
 );
 page(
   "index.html",
   "DevSecOps, cloud and technology consulting",
-  "Engineering, fraud management, fractional technology leadership and AI strategy for teams running critical systems.",
+  overview,
   `
 <section class="hero"><div class="wrap split"><div class="copy">
 <div class="status">24/7 production support</div>
@@ -142,15 +146,15 @@ ${list(technologies, ([name, stack, desc, id], i) => `<div class="topic" data-pa
     ([id, title, desc]) =>
       `<article><h3>${title}</h3><p>${desc}</p>${link(id + ".html", "Explore →", "more")}</article>`,
   )}</div></section>
-${read("about.html")}`,
-  "Organization",
+${read("about.html").replace("{{overview}}", overview)}`,
 );
 for (const s of all) {
   page(
     s.id + ".html",
     s.title,
     s.summary,
-    `<div class="servicehead">${heading("Engineering and advisory", s.title, s.summary)}${illustration(s)}</div>` +
+    `<div class="breadcrumbs"><a href="index.html">ImmutableOps</a> / <a href="index.html#services">Services</a> / ${s.title}</div>
+    <div class="servicehead">${heading("Engineering and advisory", s.title, s.summary)}${illustration(s)}</div>` +
       flow(s) +
       `
  <div class="cards">${list(
@@ -162,7 +166,6 @@ for (const s of all) {
    ([name, text]) => `<article><h2>${name}</h2><p>${text}</p></article>`,
  )}</div>
  <div class="actions">${button("consultation.html?service=" + s.id, "Discuss this service")}${s.assessment ? link("assessments.html#" + s.assessment, "Check readiness →", "more") : link("index.html#services", "All services →", "more")}</div>`,
-    "Service",
   );
 }
 function section(file, label, title, desc, content) {
@@ -171,14 +174,14 @@ function section(file, label, title, desc, content) {
 section(
   "industries",
   "Industries",
-  "Where we can help",
+  "Industries we support",
   "Explore the operational decisions teams face across six sectors.",
   `<div class="cards">${list(industries, ([title, desc, id]) => `<article><h2>${title}</h2><p>${desc}</p>${serviceLink(id)}</article>`)}</div>`,
 );
 section(
   "cases",
   "Illustrative case studies",
-  "Engineering decisions in practice",
+  "Illustrative engineering case studies",
   "These fictional scenarios show how we would approach common problems. They describe no client engagements or measured results.",
   list(
     studies,
@@ -194,14 +197,14 @@ section(
   list(
     insights,
     ([tag, title, a, b, id], i) =>
-      `<article class="story"><small>${tag}</small><h2>${title}</h2><p>${a}</p>${i === 1 ? flow(all.find((s) => s.id === id)) : ""}<p>${b}</p>${i === 2 ? '<a class="button" download href="recovery.md">Download the paper ↓</a>' : ""}${serviceLink(id)}</article>`,
+      `<article id="${insightId(i)}" class="story"><small>${tag}</small><h2>${title}</h2><p>${a}</p>${i === 1 ? flow(all.find((s) => s.id === id)) : ""}<p>${b}</p>${i === 2 ? '<a class="button" download href="recovery.md">Download the paper ↓</a>' : ""}${serviceLink(id)}</article>`,
   ) +
     `<h2>Open-source projects</h2><p>Explore repositories and contributions on GitHub.</p>${button("https://github.com/immutable-ops", "ImmutableOps on GitHub")}`,
 );
 section(
   "assessments",
   "Self-assessments",
-  "Check your readiness",
+  "Technology readiness assessments",
   "Choose a topic and answer five questions. Each consistent practice earns two points, a partial practice earns one and a missing practice earns zero. Results stay in this browser session.",
   `<noscript>Enable JavaScript to calculate your score.</noscript><div class="filters">${list(Object.keys(checks), (key) => link("#" + key, key))}</div>
 ${list(
@@ -217,7 +220,7 @@ ${list(questions, ([q, tip], i) => `<fieldset data-tip="${tip}"><legend>${i + 1}
 section(
   "consultation",
   "Nairobi · Kenya",
-  "Book a consultation",
+  "Request a consultation",
   "Choose a topic and suggest a time in Nairobi time (EAT). Leave the time blank for a general enquiry.",
   `
 <form id="enquiry" class="story" method="post">
@@ -237,7 +240,7 @@ section(
   "Privacy",
   "How this site uses data",
   "The site stores your theme choice locally. Assessment answers stay in the page and downloads are generated on your device.",
-  `<article class="story"><h2>Contact and booking</h2><p>Email drafts only reach us when you send them. When direct submission is available, the form sends your details and request to ImmutableOps for scheduling and follow-up. Contact info@immutableops.io to request deletion.</p><h2>Site activity</h2><p>When enabled, our counters record daily totals by page without cookies, visitor IDs, query strings or assessment answers. We skip counting when Do Not Track or Global Privacy Control is active. Hosting providers may process network requests separately.</p></article>`,
+  `<article class="story"><h2>Contact and booking</h2><p>Email drafts only reach us when you send them. When direct submission is available, the form sends your details and request to ImmutableOps for scheduling and follow-up. Contact info@immutableops.io to request deletion.</p><h2>Site activity</h2><p>When enabled, our counters record daily totals by page and broad referral category without cookies, visitor IDs, referring URLs, query strings or assessment answers. We skip counting when Do Not Track or Global Privacy Control is active. Hosting providers may process network requests separately.</p></article>`,
 );
 writeFileSync(
   "sitemap.xml",
@@ -249,3 +252,4 @@ writeFileSync(
   "robots.txt",
   "User-agent: *\nAllow: /\nSitemap: " + site + "sitemap.xml\n",
 );
+publishDiscovery();

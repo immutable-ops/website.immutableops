@@ -2,12 +2,16 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Observability and monitoring | ImmutableOps</title>
-<meta name="description" content="Trace a failed customer request across services without searching every log."><link rel="canonical" href="https://immutableops.io/observability.html">
+<meta name="description" content="Trace a failed customer request across services without searching every log."><link rel="canonical" href="https://immutableops.io/observability">
+<link rel="alternate" type="text/markdown" href="guides/observability.md" title="Observability and monitoring in Markdown">
+<link rel="describedby" type="text/plain" href="llms.txt" title="Site guide">
+<link rel="describedby" type="application/json" href="services.json" title="Service catalogue">
+<meta property="og:site_name" content="ImmutableOps">
 <meta property="og:type" content="website"><meta property="og:title" content="Observability and monitoring | ImmutableOps">
-<meta property="og:description" content="Trace a failed customer request across services without searching every log."><meta property="og:url" content="https://immutableops.io/observability.html">
+<meta property="og:description" content="Trace a failed customer request across services without searching every log."><meta property="og:url" content="https://immutableops.io/observability">
 <meta property="og:image" content="https://immutableops.io/assets/site/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/brand/emblem.svg"><link rel="stylesheet" href="assets/site/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Observability and monitoring","url":"https://immutableops.io/observability.html","description":"Trace a failed customer request across services without searching every log.","provider":{"@type":"Organization","name":"ImmutableOps","url":"https://immutableops.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://immutableops.io/#organization","name":"ImmutableOps","url":"https://immutableops.io/","logo":"https://immutableops.io/assets/brand/emblem.png","email":"info@immutableops.io","address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"},"contactPoint":{"@type":"ContactPoint","contactType":"Enquiries","email":"info@immutableops.io","url":"https://immutableops.io/consultation"},"sameAs":["https://github.com/immutable-ops","https://x.com/immutableopsltd"]},{"@type":"WebSite","@id":"https://immutableops.io/#website","url":"https://immutableops.io/","name":"ImmutableOps","publisher":{"@id":"https://immutableops.io/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://immutableops.io/observability#page","url":"https://immutableops.io/observability","name":"Observability and monitoring","description":"Trace a failed customer request across services without searching every log.","inLanguage":"en","isPartOf":{"@id":"https://immutableops.io/#website"},"publisher":{"@id":"https://immutableops.io/#organization"},"mainEntity":{"@id":"https://immutableops.io/observability#service"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":"https://immutableops.io/","name":"ImmutableOps"},{"@type":"ListItem","position":2,"item":"https://immutableops.io/#services","name":"Services"},{"@type":"ListItem","position":3,"item":"https://immutableops.io/observability","name":"Observability and monitoring"}]}},{"@type":"Service","@id":"https://immutableops.io/observability#service","url":"https://immutableops.io/observability","name":"Observability and monitoring","serviceType":"Observability and monitoring","description":"Trace a failed customer request across services without searching every log.","provider":{"@id":"https://immutableops.io/#organization"}}]}</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
 <script defer src="assets/site/config.js"></script><script defer src="assets/site/app.js"></script>
 </head><body id="home">
@@ -16,12 +20,13 @@
 <header><div class="wrap bar">
 <a class="brand" href="index.html"><img src="assets/brand/immutableops.svg" width="779" height="100" alt="ImmutableOps"></a>
 <button hidden id="menu" aria-expanded="false" aria-controls="links" aria-label="Toggle navigation">☰</button>
-<nav id="links" aria-label="Main"><a class="" href="index.html#services">Services</a><a class="" href="industries.html">Industries</a><a class="" href="cases.html">Case studies</a><a class="" href="insights.html">Insights</a><a class="" href="assessments.html">Assessments</a><a class="" href="index.html#about">About</a><a class="mobile" href="consultation.html">Book a consultation</a></nav>
+<nav id="links" aria-label="Main"><a class="" href="index.html#services">Services</a><a class="" href="industries.html">Industries</a><a class="" href="cases.html">Case studies</a><a class="" href="insights.html">Insights</a><a class="" href="assessments.html">Assessments</a><a class="" href="index.html#about">About</a><a class="mobile" href="consultation.html">Request a consultation</a></nav>
 <button hidden id="theme" aria-label="Dark mode" aria-pressed="false">☾</button>
-<a class="button" href="consultation.html">Book a consultation</a>
+<a class="button" href="consultation.html">Request a consultation</a>
 
 </div></header>
-<main id="main"><div class="wrap block"><div class="servicehead"><div class="pagehead"><small>Engineering and advisory</small><h1>Observability and monitoring</h1><p>Trace a failed customer request across services without searching every log.</p></div><div class="blueprint" aria-hidden="true">
+<main id="main"><div class="wrap block"><div class="breadcrumbs"><a href="index.html">ImmutableOps</a> / <a href="index.html#services">Services</a> / Observability and monitoring</div>
+    <div class="servicehead"><div class="pagehead"><small>Engineering and advisory</small><h1>Observability and monitoring</h1><p>Trace a failed customer request across services without searching every log.</p></div><div class="blueprint" aria-hidden="true">
 <svg viewBox="0 0 320 192" fill="none" stroke="currentColor" stroke-width="1.5">
 <path opacity=".35" d="M0 96H320M10 58h56l38 38-38 38H10m300-76h-56l-38 38 38 38h56"/>
 <path class="wire" d="M10 58h56l38 38h112l38 38h56"/>
@@ -31,12 +36,16 @@
 <rect x="107" y="43" width="106" height="106" rx="26"/>
 </g>
 <path transform="translate(124 60) scale(3)" d="M2 3v18h20M6 16l5-7 4 4 7-9M17 4h5v5" stroke-linejoin="round" stroke-linecap="round"/>
-</svg></div></div><div class="flow" aria-label="Example workflow"><div><strong>01</strong>Telemetry</div><div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M2 3v18h20M6 16l5-7 4 4 7-9M17 4h5v5"/></svg>Correlation</div><div><strong>03</strong>Response</div></div>
+</svg></div></div><section class="walk" aria-label="Example workflow">
+<small>Explore the workflow</small>
+<div class="flow"><button type="button" aria-pressed="true"><strong>01</strong>Telemetry</button><button type="button" aria-pressed="false"><strong>02</strong>Correlation</button><button type="button" aria-pressed="false"><strong>03</strong>Response</button></div>
+<div aria-live="polite"><p><b>Telemetry</b> Record request duration, errors and trace identifiers at service boundaries.</p><p><b>Correlation</b> Use the trace to locate the dependency causing a slowdown.</p><p><b>Response</b> Validate the mitigation against customer experience and update the runbook.</p></div>
+</section>
  <div class="cards"><article><h2>Our approach</h2><p>Connect metrics, logs and traces, then tune alerts against user impact.</p></article><article><h2>What you receive</h2><p>A telemetry design, dashboard and escalation guide.</p></article><article><h2>Ways to work together</h2><p>Instrumentation sprint or alert review.</p></article></div>
  <div class="actions"><a class="button" href="consultation.html?service=observability">Discuss this service ↗</a><a class="more" href="index.html#services">All services →</a></div></div>
 <section id="contact" class="block"><div class="wrap"><img src="assets/brand/immutableops-white.svg" alt="ImmutableOps" width="234" height="30">
-<h2>Talk to an engineer</h2><p>Tell us what you’re running and where you need help.</p><a class="button" href="consultation.html">Book a consultation ↗</a></div></section>
+<h2>Talk to an engineer</h2><p>Tell us what you’re running and where you need help.</p><a class="button" href="consultation.html">Request a consultation ↗</a></div></section>
 </main><footer class="wrap bar"><a href="index.html"><img src="assets/brand/emblem.svg" alt="ImmutableOps home" width="52" height="50"></a>
 © ImmutableOps · Nairobi, Kenya
 <a href="mailto:info@immutableops.io">info@immutableops.io</a>
-<a href="https://github.com/immutable-ops">GitHub ↗</a><a href="https://twitter.com/ImmutableOps">X ↗</a><a href="privacy.html">Privacy</a><a href="#home">Back to top ↑</a></footer></body></html>
+<a href="immutableops-profile.pdf" download>Company profile ↓</a><a href="https://github.com/immutable-ops">GitHub ↗</a><a href="https://x.com/immutableopsltd">X ↗</a><a href="privacy.html">Privacy</a><a href="#home">Back to top ↑</a></footer></body></html>
