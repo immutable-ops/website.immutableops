@@ -56,7 +56,7 @@ function page(file, title, desc, body, kind = "WebPage") {
 <meta property="og:type" content="website"><meta property="og:title" content="${title} | ImmutableOps">
 <meta property="og:description" content="${desc}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${site}assets/site/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/images/favicon.png"><link rel="stylesheet" href="assets/site/site.css">
+<link rel="icon" href="assets/brand/emblem.svg"><link rel="stylesheet" href="assets/site/site.css">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
 <script defer src="assets/site/config.js"></script><script defer src="assets/site/app.js"></script>
@@ -64,7 +64,7 @@ function page(file, title, desc, body, kind = "WebPage") {
 ${home ? read("intro.html") : ""}
 <a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap bar">
-<a class="brand" href="index.html"><img src="assets/site/wordmark.png" width="600" height="58" alt="ImmutableOps"></a>
+<a class="brand" href="index.html"><img src="assets/brand/immutableops.svg" width="779" height="100" alt="ImmutableOps"></a>
 <button hidden id="menu" aria-expanded="false" aria-controls="links" aria-label="Toggle navigation">☰</button>
 <nav id="links" aria-label="Main">${list(nav, ([href, name]) => link(href, name))}${link("consultation.html", "Book a consultation", "mobile")}</nav>
 <button hidden id="theme" aria-label="Dark mode" aria-pressed="false">☾</button>
@@ -75,10 +75,10 @@ ${link("consultation.html", "Book a consultation", "button")}
 ${
   file === "consultation.html"
     ? ""
-    : `<section id="contact" class="block"><div class="wrap"><img src="assets/site/white.png" alt="ImmutableOps" width="216" height="24">
+    : `<section id="contact" class="block"><div class="wrap"><img src="assets/brand/immutableops-white.svg" alt="ImmutableOps" width="234" height="30">
 <h2>Talk to an engineer</h2><p>Tell us what you’re running and where you need help.</p>${button("consultation.html", "Book a consultation")}</div></section>`
 }
-</main><footer class="wrap bar"><a href="index.html"><img src="assets/images/logo-2.png" alt="ImmutableOps home" width="52" height="50"></a>
+</main><footer class="wrap bar"><a href="index.html"><img src="assets/brand/emblem.svg" alt="ImmutableOps home" width="52" height="50"></a>
 © ImmutableOps · Nairobi, Kenya
 <a href="mailto:info@immutableops.io">info@immutableops.io</a>
 <a href="https://github.com/immutable-ops">GitHub ↗</a><a href="https://twitter.com/ImmutableOps">X ↗</a><a href="privacy.html">Privacy</a><a href="#home">Back to top ↑</a></footer></body></html>`;

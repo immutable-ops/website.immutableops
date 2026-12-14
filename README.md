@@ -5,7 +5,7 @@ Static GitHub Pages site with an optional Node API. The root HTML files are gene
 ## Edit and verify
 
 - Edit the shared layout and page copy in `src/build.mjs`, services in `src/core.json` and `src/content.mjs`, and questions in `src/assessments.mjs`. The opening animation and company text live in `src/intro.html` and `src/about.html`.
-- Edit behaviour, theme and motion in `assets/site/app.js` and `assets/site/site.css`. The compressed wordmarks come from the original PNGs. Refresh `assets/site/share.png` if the brand or headline changes.
+- Edit behaviour, theme and motion in `assets/site/app.js` and `assets/site/site.css`. The outlined SVG wordmarks and circuit emblems are in assets/brand/. Use crimson on light backgrounds and white on dark surfaces. The original PNGs remain in assets/images/. Refresh `assets/site/share.png` if the brand or headline changes.
 - Review the six specialist offerings and technology examples before publishing. The four scenarios are fictional. Only add customer logos, quotes or case histories after confirming accuracy and permission. Original assets remain in Git.
 
 ```sh

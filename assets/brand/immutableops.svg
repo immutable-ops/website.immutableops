@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 779 100" width="779" height="100" role="img" aria-label="ImmutableOps">
+  <title>ImmutableOps</title>
+  <g transform="translate(2)" fill="#C70438" stroke="#C70438" stroke-width="1.1" stroke-linejoin="round" fill-rule="evenodd">
+    <path transform="translate(0 25)" d="M0 0H14V50H0Z"/>
+    <path transform="translate(24 25)" d="M0 50V0H13L34 22 55 0H68V50H54V20L35 40H33L14 20V50Z"/>
+    <path transform="translate(102 25)" d="M0 50V0H13L34 22 55 0H68V50H54V20L35 40H33L14 20V50Z"/>
+    <path transform="translate(180 25)" d="M0 0H14V29Q14 38 23 38H31Q40 38 40 29V0H54V30Q54 50 33 50H21Q0 50 0 30Z"/>
+    <path transform="translate(241 25)" d="M0 0H54V12H34V50H20V12H0Z"/>
+    <path transform="translate(288 25)" d="M0 50L26 0H43L69 50H53L48 40H21L16 50ZM26 29H43L34.5 12Z"/>
+    <path transform="translate(364 25)" d="M0 0H37Q54 0 54 14Q54 21 47 24Q56 27 56 36Q56 50 39 50H0ZM14 11V20H35Q40 20 40 15.5T35 11ZM14 30V39H36Q42 39 42 34.5T36 30Z"/>
+    <path transform="translate(429 25)" d="M0 0H14V38H48V50H0Z"/>
+    <path transform="translate(485 25)" d="M0 0H52V12H14V19H46V30H14V38H52V50H0Z"/>
+    <path transform="translate(655 25)" d="M0 0H36Q56 0 56 17.5T36 35H14V50H0ZM14 12V23H35Q42 23 42 17.5T35 12Z"/>
+    <path transform="translate(718 25)" d="M55 0V12H19Q14 12 14 16T19 20H39Q57 20 57 35T39 50H1V38H38Q43 38 43 34.5T38 31H18Q0 31 0 15.5T18 0Z"/>
+  </g>
+  <g transform="translate(598 50)" fill="none" stroke="#C70438">
+    <g transform="rotate(0)">
+      <path d="M-13 -37H0L15 -11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-21.36" cy="-37" r="6.45" stroke-width="4.6"/>
+    </g>
+    <g transform="rotate(60)">
+      <path d="M-13 -37H0L15 -11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-21.36" cy="-37" r="6.45" stroke-width="4.6"/>
+    </g>
+    <g transform="rotate(120)">
+      <path d="M-13 -37H0L15 -11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-21.36" cy="-37" r="6.45" stroke-width="4.6"/>
+    </g>
+    <g transform="rotate(180)">
+      <path d="M-13 -37H0L15 -11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-21.36" cy="-37" r="6.45" stroke-width="4.6"/>
+    </g>
+    <g transform="rotate(240)">
+      <path d="M-13 -37H0L15 -11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-21.36" cy="-37" r="6.45" stroke-width="4.6"/>
+    </g>
+    <g transform="rotate(300)">
+      <path d="M-13 -37H0L15 -11" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-21.36" cy="-37" r="6.45" stroke-width="4.6"/>
+    </g>
+  </g>
+</svg>
