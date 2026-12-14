@@ -1,380 +1,918 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ImmutableOps | DevSecOps, Kubernetes and Cloud Consulting</title>
-    <meta
-      name="description"
-      content="Explore ImmutableOps services in DevSecOps, Kubernetes, cloud consulting, fraud management system deployment, fractional technology consulting and AI strategy."
-    />
-    <link rel="icon" href="assets/images/favicon.png" />
-    <link rel="stylesheet" href="assets/site/site.css" />
-  </head>
-  <body id="home">
-    <div class="intro" aria-hidden="true">
-      <div class="orbit">
-        <img src="assets/images/logo-2.png" alt="" fetchpriority="high" />
-      </div>
-    </div>
-    <script>
-      (() => {
-        const intro = document.querySelector(".intro");
-        const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-        if (location.hash || !motion.matches) {
-          intro.remove();
-          return;
-        }
 
-        const events = new AbortController();
-        function dismiss() {
-          events.abort();
-          intro.remove();
-        }
-        for (const name of [
-          "pointerdown",
-          "keydown",
-          "wheel",
-          "scroll",
-          "pagehide",
-        ]) {
-          window.addEventListener(name, dismiss, {
-            passive: true,
-            signal: events.signal,
-          });
-        }
-        intro.addEventListener("animationend", (event) => {
-          if (event.target === intro) dismiss();
-        });
-        const emblem = intro.querySelector("img");
-        emblem.addEventListener("error", dismiss);
-        intro.classList.add("playing");
-        setTimeout(dismiss, 2200);
-      })();
-    </script>
-    <header>
-      <div class="wrap bar">
-        <a class="brand" href="#home"
-          ><img
-            src="assets/images/logo-alt.png"
-            width="8500"
-            height="817"
-            alt="ImmutableOps"
-        /></a>
-        <nav id="links" aria-label="Main">
-          <a href="#services">Services</a><a href="#about">About us</a
-          ><a href="https://github.com/immutable-ops">Resources ↗</a>
-        </nav>
-        <a class="button" href="#contact">Get in touch <b>↗</b></a>
-        <button
-          hidden
-          aria-expanded="false"
-          aria-controls="links"
-          aria-label="Toggle navigation"
-        >
-          ☰
-        </button>
-      </div>
-    </header>
-    <main>
-      <section class="hero">
-        <div class="wrap split">
-          <div class="copy">
-            <div class="status">24/7 production support</div>
-            <h1>DevSecOps for<br /><span>critical systems.</span></h1>
-            <p>
-              We build security checks into your delivery pipeline, manage
-              Kubernetes clusters and keep your cloud infrastructure running.
-            </p>
-            <div class="actions">
-              <a class="button" href="#services">Explore services <b>↓</b></a
-              ><a class="button light" href="#contact"
-                >Talk to an engineer <b>↗</b></a
-              >
+<head>
+
+    <!--====== Required meta tags ======-->
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!--====== Title ======-->
+    <title>Immutable Ops</title>
+
+    <!--====== Favicon Icon ======-->
+    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
+
+    <!--====== Bootstrap css ======-->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+
+    <!--====== Line Icons css ======-->
+    <link rel="stylesheet" href="assets/css/LineIcons.css">
+
+    <!--====== Magnific Popup css ======-->
+    <link rel="stylesheet" href="assets/css/magnific-popup.css">
+
+    <!--====== Slick css ======-->
+    <link rel="stylesheet" href="assets/css/slick.css">
+
+    <!--====== Animate css ======-->
+    <link rel="stylesheet" href="assets/css/animate.css">
+
+    <!--====== Default css ======-->
+    <link rel="stylesheet" href="assets/css/default.css">
+
+    <!--====== Style css ======-->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+
+</head>
+
+<body>
+
+    <!--====== PRELOADER PART START ======-->
+
+    <div class="preloader">
+        <div class="loader">
+            <div class="ytp-spinner">
+                <div class="ytp-spinner-container">
+                    <div class="ytp-spinner-rotator">
+                        <div class="ytp-spinner-left">
+                            <div class="ytp-spinner-circle"></div>
+                        </div>
+                        <div class="ytp-spinner-right">
+                            <div class="ytp-spinner-circle"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-          <img
-            class="platform"
-            src="assets/site/platform.svg"
-            width="640"
-            height="540"
-            alt=""
-          />
         </div>
-      </section>
-      <div class="tools" id="client">
-        <div class="wrap logos">
-          <img src="assets/images/client_logo_01.png" alt="Accenture" />
-          <img src="assets/images/client_logo_02.png" alt="Microsoft" />
-          <img src="assets/images/client_logo_03.png" alt="Google" />
-          <img src="assets/images/client_logo_04.png" alt="01net" />
-          <img src="assets/images/client_logo_05.png" alt="Carlsberg" />
+    </div>
+
+    <!--====== PRELOADER PART ENDS ======-->
+
+    <!--====== NAVBAR PART START ======-->
+
+    <section class="header-area">
+        <div class="navbar-area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <nav class="navbar navbar-expand-lg">
+                            <a class="navbar-brand" href="#">
+                                <img src="assets/images/logo-min.png" alt="Logo">
+                            </a>
+
+                            <button class="navbar-toggler" type="button" data-toggle="collapse"
+                                data-target="#navbarEight" aria-controls="navbarEight" aria-expanded="false"
+                                aria-label="Toggle navigation">
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                            </button>
+
+                            <div class="collapse navbar-collapse sub-menu-bar" id="navbarEight">
+                                <ul class="navbar-nav ml-auto">
+                                    <li class="nav-item active">
+                                        <a class="page-scroll" href="#home">HOME</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="page-scroll" href="#about">ABOUT</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="page-scroll" href="#portfolio">SERVICES</a>
+                                    </li>
+                                    <!-- <li class="nav-item">
+                                        <a class="page-scroll" href="#pricing">PRICING</a>
+                                    </li> -->
+                                    <li class="nav-item">
+                                        <a class="page-scroll" href="#client">CLIENTS</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="page-scroll" href="#contact">CONTACT</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="navbar-btn d-none mt-15 d-lg-inline-block">
+                                <a class="menu-bar" href="#side-menu-right"><i class="lni-menu"></i></a>
+                            </div>
+                        </nav> <!-- navbar -->
+                    </div>
+                </div> <!-- row -->
+            </div> <!-- container -->
+        </div> <!-- navbar area -->
+
+        <div id="home" class="slider-area">
+            <div class="bd-example">
+                <div id="carouselOne" class="carousel slide" data-ride="carousel">
+                    <ol class="carousel-indicators">
+                        <li data-target="#carouselOne" data-slide-to="0" class="active"></li>
+                        <li data-target="#carouselOne" data-slide-to="1"></li>
+                        <li data-target="#carouselOne" data-slide-to="2"></li>
+                    </ol>
+
+                    <div class="carousel-inner">
+                        <div class="carousel-item bg_cover active"
+                            style="background-image: url(assets/images/slider-1.jpg)">
+                            <div class="carousel-caption">
+                                <div class="container">
+                                    <div class="row justify-content-center">
+                                        <div class="col-xl-6 col-lg-7 col-sm-10">
+                                            <h2 class="carousel-title">DevOps As-A-Service</h2>
+                                            <ul class="carousel-btn rounded-buttons">
+                                                <li><a class="main-btn rounded-three" href="#portfolio">Know More</a></li>
+                                                <!-- <li><a class="main-btn rounded-one" href="#">DOWNLOAD</a></li> -->
+                                            </ul>
+                                        </div>
+                                    </div> <!-- row -->
+                                </div> <!-- container -->
+                            </div> <!-- carousel caption -->
+                        </div> <!-- carousel-item -->
+
+                        <div class="carousel-item bg_cover" style="background-image: url(assets/images/slider-2.jpg)">
+                            <div class="carousel-caption">
+                                <div class="container">
+                                    <div class="row justify-content-center">
+                                        <div class="col-xl-6 col-lg-7 col-sm-10">
+                                            <h2 class="carousel-title">Kubernetes Management & Consulting</h2>
+                                            <ul class="carousel-btn rounded-buttons">
+                                                <li><a class="main-btn rounded-three" href="#portfolio">GET STARTED</a></li>
+                                                <!-- <li><a class="main-btn rounded-one" href="#">DOWNLOAD</a></li> -->
+                                            </ul>
+                                        </div>
+                                    </div> <!-- row -->
+                                </div> <!-- container -->
+                            </div> <!-- carousel caption -->
+                        </div> <!-- carousel-item -->
+
+                        <div class="carousel-item bg_cover" style="background-image: url(assets/images/slider-3.jpg)">
+                            <div class="carousel-caption">
+                                <div class="container">
+                                    <div class="row justify-content-center">
+                                        <div class="col-xl-6 col-lg-7 col-sm-10">
+                                            <h2 class="carousel-title">Cloud Management & Consulting</h2>
+                                            <ul class="carousel-btn rounded-buttons">
+                                                <li><a class="main-btn rounded-three" href="#portfolio">GET STARTED</a></li>
+                                                <!-- <li><a class="main-btn rounded-one" href="#">DOWNLOAD</a></li> -->
+                                            </ul>
+                                        </div>
+                                    </div> <!-- row -->
+                                </div> <!-- container -->
+                            </div> <!-- carousel caption -->
+                        </div> <!-- carousel-item -->
+                    </div> <!-- carousel-inner -->
+
+                    <a class="carousel-control-prev" href="#carouselOne" role="button" data-slide="prev">
+                        <i class="lni-arrow-left-circle"></i>
+                    </a>
+
+                    <a class="carousel-control-next" href="#carouselOne" role="button" data-slide="next">
+                        <i class="lni-arrow-right-circle"></i>
+                    </a>
+                </div> <!-- carousel -->
+            </div> <!-- bd-example -->
         </div>
-      </div>
-      <section id="services" class="block">
-        <div class="wrap">
-          <small>Our services</small>
-          <h2>How we help</h2>
-          <div class="cards">
-            <article>
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                stroke-width="1.7"
-                aria-hidden="true"
-              >
-                <path d="M3 6l7 6-7 6m10 0h8" />
-              </svg>
-              <h3>DevSecOps as a Service</h3>
-              <p>
-                Catch security issues before deployment with automated checks on
-                every code change.
-              </p>
-              <details>
-                <summary>What’s included</summary>
-                <p>
-                  We add code and dependency scans to your CI/CD pipeline and
-                  help your team decide which findings should block a release.
-                </p>
-                <a
-                  href="mailto:info@immutableops.io?subject=DevSecOps%20as%20a%20Service"
-                  >Discuss this service ↗</a
-                >
-              </details>
-            </article>
-            <article>
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                stroke-width="1.7"
-                aria-hidden="true"
-              >
-                <path d="M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5m-10 5v10" />
-              </svg>
-              <h3>Kubernetes management</h3>
-              <p>
-                Get help designing your first cluster or hand over day-to-day
-                production operations.
-              </p>
-              <details>
-                <summary>What’s included</summary>
-                <p>
-                  We advise on cluster architecture, help teams deploy workloads
-                  and provide ongoing support for production Kubernetes
-                  environments.
-                </p>
-                <a
-                  href="mailto:info@immutableops.io?subject=Kubernetes%20management"
-                  >Discuss this service ↗</a
-                >
-              </details>
-            </article>
-            <article>
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                stroke-width="1.7"
-                aria-hidden="true"
-              >
-                <path d="M6 19a5 5 0 0 1 0-10 7 7 0 0 1 14 2 4 4 0 0 1-1 8Z" />
-              </svg>
-              <h3>Cloud consulting</h3>
-              <p>
-                Plan a cloud migration and adapt applications to scale as demand
-                changes.
-              </p>
-              <details>
-                <summary>What’s included</summary>
-                <p>
-                  We assess application dependencies, plan the order of
-                  migration and help build cloud-native services with automated
-                  deployments.
-                </p>
-                <a href="mailto:info@immutableops.io?subject=Cloud%20consulting"
-                  >Discuss this service ↗</a
-                >
-              </details>
-            </article>
-            <article>
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                stroke-width="1.7"
-                aria-hidden="true"
-              >
-                <path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6" />
-              </svg>
-              <h3>Fraud management system deployment</h3>
-              <p>
-                Connect your fraud platform to live transaction data so analysts
-                can review suspicious activity in one place.
-              </p>
-              <details>
-                <summary>What’s included</summary>
-                <p>
-                  We map transaction fields, integrate alert queues and test
-                  detection rules against sample transactions before a phased
-                  rollout.
-                </p>
-                <a
-                  href="mailto:info@immutableops.io?subject=Fraud%20management%20system%20deployment"
-                  >Discuss this service ↗</a
-                >
-              </details>
-            </article>
-            <article>
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                stroke-width="1.7"
-                aria-hidden="true"
-              >
-                <path d="M12 2a10 10 0 1 0 .01 0 M16 8l-3 5-5 3 3-5Z" />
-              </svg>
-              <h3>Fractional technology consulting</h3>
-              <p>
-                Get senior technology advice on a part-time basis when your team
-                needs help making decisions.
-              </p>
-              <details>
-                <summary>What’s included</summary>
-                <p>
-                  We work with your leadership team to prioritise investments,
-                  compare vendors and turn business goals into a technology
-                  roadmap.
-                </p>
-                <a
-                  href="mailto:info@immutableops.io?subject=Fractional%20technology%20consulting"
-                  >Discuss this service ↗</a
-                >
-              </details>
-            </article>
-            <article>
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                stroke-width="1.7"
-                aria-hidden="true"
-              >
-                <path
-                  d="M5 5h14v14H5Z M9 9h6v6H9Z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"
-                />
-              </svg>
-              <h3>AI strategy development</h3>
-              <p>
-                Decide where AI can improve your operations and how to measure
-                the value of a pilot.
-              </p>
-              <details>
-                <summary>What’s included</summary>
-                <p>
-                  We assess data readiness and privacy risks, rank use cases by
-                  cost and expected benefit, and define success criteria for
-                  your first pilot.
-                </p>
-                <a
-                  href="mailto:info@immutableops.io?subject=AI%20strategy%20development"
-                  >Discuss this service ↗</a
-                >
-              </details>
-            </article>
-          </div>
+
+    </section>
+
+    <!--====== NAVBAR PART ENDS ======-->
+
+    <!--====== SAIDEBAR PART START ======-->
+
+    <div class="sidebar-right">
+        <div class="sidebar-close">
+            <a class="close" href="#close"><i class="lni-close"></i></a>
         </div>
-      </section>
-      <section id="about" class="wrap block split">
-        <div>
-          <small>About ImmutableOps</small>
-          <h2>Based in Nairobi.<br />On call around the clock.</h2>
+        <div class="sidebar-content">
+            <div class="sidebar-logo text-center">
+                <a href="#"><img src="assets/images/logo-alt.png" alt="Logo"></a>
+            </div> <!-- logo -->
+            <div class="sidebar-menu">
+                <ul>
+                    <li><a href="#about">ABOUT</a></li>
+                    <li><a href="#portfolio">SERVICES</a></li>
+                    <li><a href="https://github.com/immutable-ops">RESOURCES</a></li>
+                    <li><a href="#contact">CONTACT</a></li>
+                </ul>
+            </div> <!-- menu -->
+            <div class="sidebar-social d-flex align-items-center justify-content-center">
+                <span>FOLLOW US</span>
+                <ul>
+                    <!-- <li><a href="#"><i class="lni-twitter-original"></i></a></li>
+                    <li><a href="#"><i class="lni-facebook-filled"></i></a></li> -->
+                    <li><a href="https://twitter.com/ImmutableOps"><i class="lni-twitter-original"></i></a></li>
+                    <li><a href="https://github.com/immutable-ops"><i class="lni-github-original"></i></a></li>
+                </ul>
+            </div> <!-- sidebar social -->
+        </div> <!-- content -->
+    </div>
+    <div class="overlay-right"></div>
+
+    <!--====== SAIDEBAR PART ENDS ======-->
+
+    <!--====== ABOUT PART START ======-->
+
+    <section id="about" class="about-area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-6 col-lg-8">
+                    <div class="about-image text-center wow fadeInUp" data-wow-duration="1.5s" data-wow-offset="100">
+                        <img src="assets/images/code-version-control.png" alt="services">
+                    </div>
+                    <div class="section-title text-center mt-30 pb-40">
+                        <h4 class="title wow fadeInUp" data-wow-duration="1.5s" data-wow-delay="0.6s">We are Immutable Ops</h4>
+                        <p class="text wow fadeInUp" data-wow-duration="1.5s" data-wow-delay="1s">Highly qualified professionals running your production 24×7×365. We offer DevOps-as-a-Service making your developers happy with CI/CD, modern Kubernetes based infrastructure and best practices for your cloud-native applications.</p>
+                    </div> <!-- section title -->
+                </div>
+            </div> <!-- row -->
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="single-about d-sm-flex mt-30 wow fadeInUp" data-wow-duration="1.5s"
+                        data-wow-delay="1.2s">
+                        <div class="about-icon">
+                            <img src="assets/images/icon-1.png" alt="Icon">
+                        </div>
+                        <div class="about-content media-body">
+                            <h4 class="about-title">Home-grown</h4>
+                            <p class="text">We have arranged processes in such a way that experienced engineers are grown inside the company and then spread between the active DevOps teams.</p>
+                        </div>
+                    </div> <!-- single about -->
+                </div>
+                <div class="col-lg-6">
+                    <div class="single-about d-sm-flex mt-30 wow fadeInUp" data-wow-duration="1.5s"
+                        data-wow-delay="1.4s">
+                        <div class="about-icon">
+                            <img src="assets/images/icon-1.png" alt="Icon">
+                        </div>
+                        <div class="about-content media-body">
+                            <h4 class="about-title">Performance Review</h4>
+                            <p class="text">We provide a quarterly Performance Review to each of our learners, as well as timely feedback to help him grow professionally.</p>
+                        </div>
+                    </div> <!-- single about -->
+                </div>
+                <div class="col-lg-6">
+                    <div class="single-about d-sm-flex mt-30 wow fadeInUp" data-wow-duration="1.5s"
+                        data-wow-delay="1.6s">
+                        <div class="about-icon">
+                            <img src="assets/images/icon-1.png" alt="Icon">
+                        </div>
+                        <div class="about-content media-body">
+                            <h4 class="about-title">Mentors</h4>
+                            <p class="text">We assign a mentor to each employee who guides him through the learning process.</p>
+                        </div>
+                    </div> <!-- single about -->
+                </div>
+                <div class="col-lg-6">
+                    <div class="single-about d-sm-flex mt-30 wow fadeInUp" data-wow-duration="1.5s"
+                        data-wow-delay="1.8s">
+                        <div class="about-icon">
+                            <img src="assets/images/icon-1.png" alt="Icon">
+                        </div>
+                        <div class="about-content media-body">
+                            <h4 class="about-title">Best practices</h4>
+                            <p class="text">We pay special attention to unifying solutions used and spreading best practices among DevOps teams.</p>
+                        </div>
+                    </div> <!-- single about -->
+                </div>
+            </div> <!-- row -->
+        </div> <!-- container -->
+    </section>
+
+    <!--====== ABOUT PART ENDS ======-->
+
+    <!--====== portfolio PART START ======-->
+
+    <!-- <section id="portfolio" class="portfolio-area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section-title text-center pb-20">
+                        <h3 class="title">You Are Using Free Lite Version of Smart</h3>
+                        <p class="text pb-30">Please, purchase full version of the template to get all homepage
+                            variations, elements and features</p>
+                        <p class="carousel-btn rounded-buttons">
+                            <a class="main-btn rounded-three" rel="nofollow" href="http://rebrand.ly/smart-gg">Purchase
+                                Now!</a>
+                        </p>
+                    </div> !-- row --
+                </div>
+            </div> !-- row --
+        </div> !-- container --
+    </section> -->
+
+    <section id="portfolio" class="portfolio-area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section-title text-center pb-20">
+                        <h4 class="title">Why choose <b class="immutable-class">ImmutableOps?</b></h4>
+                        <p class="text">While operating software in the business-critical financial systems space for many years, we are constantly re-considering and improving all the technologies involved as well as the way we apply them to achieve the best results for our customers.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="portfolio-menu pt-30 text-center">
+                        <ul>
+                            <li data-filter="*" class="active">ALL SERVICES</li>
+                            <li data-filter=".devops-1" class="">DEVOPS</li>
+                            <li data-filter=".kubernetes-2" class="">KUBERNETES</li>
+                            <li data-filter=".aws-3" class="">CLOUD</li>
+                            <!-- <li data-filter=".research-3" class="">RESEARCH</li> -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row grid" style="position: relative; height: 808px;">
+                <div class="col-lg-4 col-sm-6 devops-1" style="position: absolute; left: 0px; top: 0px;">
+                    <div class="single-portfolio mt-30">
+                        <div class="portfolio-image">
+                            <img src="assets/images/cicd-re.png" alt="">
+                            <div class="portfolio-overlay d-flex align-items-center justify-content-center">
+                                <div class="portfolio-content">
+                                    <div class="portfolio-icon">
+                                        <a class="image-popup" href="assets/images/cicd-re.png"><i
+                                                class="lni-zoom-in"></i></a>
+                                    </div>
+                                    <div class="portfolio-icon">
+                                        <a href="https://www.atlassian.com/continuous-delivery"><i class="lni-link"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-text">
+                            <h4 class="portfolio-title"><a href="https://www.atlassian.com/continuous-delivery">​​​​​​​Shift left with CI/CD</a></h4>
+                            <p class="text">When teams “shift left”, they bring testing into their code development processes early. We help you roll out your CI/CD strategy to help your organization unlock value sooner,faster,safer!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 devops-1"
+                    style="position: absolute; left: 380px; top: 0px;">
+                    <div class="single-portfolio mt-30">
+                        <div class="portfolio-image">
+                            <img src="assets/images/agile-re.svg" alt="">
+                            <div class="portfolio-overlay d-flex align-items-center justify-content-center">
+                                <div class="portfolio-content">
+                                    <div class="portfolio-icon">
+                                        <a class="image-popup" href="assets/images/agile-re.svg"><i
+                                                class="lni-zoom-in"></i></a>
+                                    </div>
+                                    <div class="portfolio-icon">
+                                        <a href="https://www.atlassian.com/agile/manifesto"><i class="lni-link"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-text">
+                            <h4 class="portfolio-title"><a href="https://www.atlassian.com/agile/manifesto">Agile Project Management</a></h4>
+                            <p class="text">Agile project management is an iterative approach to managing software development projects that focuses on continuous releases and incorporating customer feedback with every iteration.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 kubernetes-2"
+                    style="position: absolute; left: 760px; top: 0px;">
+                    <div class="single-portfolio mt-30">
+                        <div class="portfolio-image">
+                            <img src="assets/images/k8-mngt-re.png" alt="">
+                            <div class="portfolio-overlay d-flex align-items-center justify-content-center">
+                                <div class="portfolio-content">
+                                    <div class="portfolio-icon">
+                                        <a class="image-popup" href="assets/images/k8-mngt-re.png"><i
+                                                class="lni-zoom-in"></i></a>
+                                    </div>
+                                    <div class="portfolio-icon">
+                                        <a href="https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/"><i class="lni-link"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-text">
+                            <h4 class="portfolio-title"><a href="https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/">Kubernetes Management</a></h4>
+                            <p class="text"> Managed Kubernetes where you need it how you want it.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 kubernetes-2" style="position: absolute; left: 0px; top: 404px;">
+                    <div class="single-portfolio mt-30">
+                        <div class="portfolio-image">
+                            <img src="assets/images/k8-consult-re.svg" alt="">
+                            <div class="portfolio-overlay d-flex align-items-center justify-content-center">
+                                <div class="portfolio-content">
+                                    <div class="portfolio-icon">
+                                        <a class="image-popup" href="assets/images/k8-consult-re.svg"><i
+                                                class="lni-zoom-in"></i></a>
+                                    </div>
+                                    <div class="portfolio-icon">
+                                        <a href="https://kubernetes.io/docs/concepts/cluster-administration/"><i class="lni-link"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-text">
+                            <h4 class="portfolio-title"><a href="https://kubernetes.io/docs/concepts/cluster-administration/">Enterprise-ready Kubernetes consulting </a></h4>
+                            <p class="text">Expertise in software development, strategy and operations to help you innovate at speed and scale.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 aws-3" style="position: absolute; left: 380px; top: 404px;">
+                    <div class="single-portfolio mt-30">
+                        <div class="portfolio-image">
+                            <img src="assets/images/cloud-management-re.svg" alt="">
+                            <div class="portfolio-overlay d-flex align-items-center justify-content-center">
+                                <div class="portfolio-content">
+                                    <div class="portfolio-icon">
+                                        <a class="image-popup" href="assets/images/cloud-management-re.svg"><i
+                                                class="lni-zoom-in"></i></a>
+                                    </div>
+                                    <div class="portfolio-icon">
+                                        <a href="#"><i class="lni-link"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-text">
+                            <h4 class="portfolio-title"><a href="#">Cloud migration and adoption</a></h4>
+                            <p class="text">The speed, efficiency and cost-effectiveness of public cloud means that it is an invaluable enabler in any software innovation drive or digital transformation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 aws-3" style="position: absolute; left: 760px; top: 404px;">
+                    <div class="single-portfolio mt-30">
+                        <div class="portfolio-image">
+                            <img src="assets/images/k8-consulting-re.svg" alt="">
+                            <div class="portfolio-overlay d-flex align-items-center justify-content-center">
+                                <div class="portfolio-content">
+                                    <div class="portfolio-icon">
+                                        <a class="image-popup" href="assets/images/k8-consulting-re.svg"><i
+                                                class="lni-zoom-in"></i></a>
+                                    </div>
+                                    <div class="portfolio-icon">
+                                        <a href="https://www.redhat.com/architect/12-factor-app"><i class="lni-link"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-text">
+                            <h4 class="portfolio-title"><a href="https://www.redhat.com/architect/12-factor-app">Cloud-native application development</a></h4>
+                            <p class="text">Cloud-native applications are delivered as flexible, scalable microservices in the cloud, where we can fully automate and software-define more of the stack.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div>
-          <p>
-            Our engineers bring experience operating business-critical financial
-            systems to the teams we support.
-          </p>
-          <p>
-            We pair engineers with mentors and share proven practices across
-            teams, from how we test a release to how we support it in
-            production.
-          </p>
-        </div>
-      </section>
-      <section id="contact" class="block">
-        <div class="wrap">
-          <img
-            src="assets/images/logo-min.png"
-            alt="ImmutableOps"
-            width="216"
-            height="24"
-          />
-          <h2>Talk to an engineer</h2>
-          <p>Tell us what you’re running and where you need help.</p>
-          <a class="button" href="mailto:info@immutableops.io"
-            >info@immutableops.io <b>↗</b></a
-          >
-        </div>
-      </section>
-    </main>
-    <footer class="wrap bar">
-      <a href="#home"
-        ><img
-          src="assets/images/logo-2.png"
-          alt="ImmutableOps home"
-          width="52"
-          height="50"
-      /></a>
-      © ImmutableOps · Nairobi, Kenya
-      <a href="https://github.com/immutable-ops">GitHub ↗</a
-      ><a href="https://twitter.com/ImmutableOps">X ↗</a
-      ><a href="#home">Back to top ↑</a>
+    </section>
+
+    <!--====== portfolio PART ENDS ======-->
+
+    <!--====== PRINICNG STYLE EIGHT START ======-->
+
+    <!-- section id="pricing" class="pricing-area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section-title text-center pb-20">
+                        <h3 class="title">Pricing Plan</h3>
+                        <p class="text">Stop wasting time managing a DevOps journey that doesn’t get you
+                            results. Happiness guaranteed!</p>
+                        <p class="text">Consider one of our support plans:</p>
+                    </div> !-- section title --
+                </div>
+            </div> !-- row --
+            <div class="row justify-content-center">
+                <div class="col-lg-4 col-md-7 col-sm-9">
+                    <div class="pricing-style-one mt-40 wow fadeIn" data-wow-duration="1.5s" data-wow-delay="0.2s">
+                        <div class="pricing-icon text-center">
+                            <img src="assets/images/solving-problems.svg" alt="">
+                        </div>
+                        <div class="pricing-header text-center">
+                            <h5 class="sub-title">Basic</h5>
+                            <p class="month"><span class="price">$ 199</span>/month</p>
+                        </div>
+                        <div class="pricing-list">
+                            <ul>
+                                <li><i class="lni-check-mark-circle"></i> Carefully crafted components</li>
+                                <li><i class="lni-check-mark-circle"></i> Amazing page examples</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-btn rounded-buttons text-center">
+                            <a class="main-btn rounded-three" href="#">GET STARTED</a>
+                        </div>
+                    </div> !-- pricing style one --
+                </div>
+
+                <div class="col-lg-4 col-md-7 col-sm-9">
+                    <div class="pricing-style-one mt-40 wow fadeIn" data-wow-duration="1.5s" data-wow-delay="0.5s">
+                        <div class="pricing-icon text-center">
+                            <img src="assets/images/completion-project.svg" alt="">
+                        </div>
+                        <div class="pricing-header text-center">
+                            <h5 class="sub-title">Pro</h5>
+                            <p class="month"><span class="price">$ 399</span>/month</p>
+                        </div>
+                        <div class="pricing-list">
+                            <ul>
+                                <li><i class="lni-check-mark-circle"></i> Carefully crafted components</li>
+                                <li><i class="lni-check-mark-circle"></i> Amazing page examples</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-btn rounded-buttons text-center">
+                            <a class="main-btn rounded-three" href="#">GET STARTED</a>
+                        </div>
+                    </div> !-- pricing style one --
+                </div>
+
+                <div class="col-lg-4 col-md-7 col-sm-9">
+                    <div class="pricing-style-one mt-40 wow fadeIn" data-wow-duration="1.5s" data-wow-delay="0.8s">
+                        <div class="pricing-icon text-center">
+                            <img src="assets/images/stock-broker.svg" alt="">
+                        </div>
+                        <div class="pricing-header text-center">
+                            <h5 class="sub-title">Enterprise</h5>
+                            <p class="month"><span class="price">$ 699</span>/month</p>
+                        </div>
+                        <div class="pricing-list">
+                            <ul>
+                                <li><i class="lni-check-mark-circle"></i> Carefully crafted components</li>
+                                <li><i class="lni-check-mark-circle"></i> Amazing page examples</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-btn rounded-buttons text-center">
+                            <a class="main-btn rounded-three" href="#">GET STARTED</a>
+                        </div>
+                    </div> !-- pricing style one --
+                </div>
+            </div> !-- row --
+        </div> !-- container --
+    </section -->
+
+    <!--====== PRINICNG STYLE EIGHT ENDS ======-->
+
+    <!--====== CALL TO ACTION TWO PART START ======-->
+
+    <!-- section id="call-action" class="call-action-area">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5">
+                    <div class="call-action-content mt-45">
+                        <h3 class="action-title">Get latest updates!</h3>
+                        <p class="text">We never spam your email:</p>
+                    </div> !-- call action content --
+                </div>
+                <div class="col-lg-7">
+                    <div class="call-action-form mt-50">
+                        <form action="#">
+                            <input type="text" placeholder="Enter your email">
+                            <div class="action-btn rounded-buttons">
+                                <button class="main-btn rounded-three">subscribe</button>
+                            </div>
+                        </form>
+                    </div> !-- call action form --
+                </div>
+            </div> !-- row --
+        </div> !-- container --
+    </section -->
+
+    <!--====== CALL TO ACTION TWO PART ENDS ======-->
+
+    <!--====== TESTIMONIAL THREE PART START ======-->
+
+    <!-- <section id="testimonial" class="testimonial-area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section-title text-center pb-20">
+                        <h3 class="title">Testimonial</h3>
+                        <p class="text">Stop wasting time and money designing and managing a website that doesn’t get
+                            results. Happiness guaranteed!</p>
+                    </div> <-- section title --
+                </div>
+            </div> <-- row --
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="row testimonial-active">
+                        <div class="col-lg-4">
+                            <div class="single-testimonial mt-30 mb-30 text-center">
+                                <div class="testimonial-image">
+                                    <img src="assets/images/author-3.jpg" alt="Author">
+                                </div>
+                                <div class="testimonial-content">
+                                    <p class="text">Stop wasting time and money designing and managing a website that
+                                        doesn’t get results. Happiness guaranteed! Stop wasting time and money designing
+                                        and managing a website that doesn’t get results. Happiness guaranteed!</p>
+                                    <h6 class="author-name">Isabela Moreira</h6>
+                                    <span class="sub-title">CEO, GrayGrids</span>
+                                </div>
+                            </div> !-- single testimonial --
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="single-testimonial mt-30 mb-30 text-center">
+                                <div class="testimonial-image">
+                                    <img src="assets/images/author-1.jpg" alt="Author">
+                                </div>
+                                <div class="testimonial-content">
+                                    <p class="text">Stop wasting time and money designing and managing a website that
+                                        doesn’t get results. Happiness guaranteed! Stop wasting time and money designing
+                                        and managing a website that doesn’t get results. Happiness guaranteed!</p>
+                                    <h6 class="author-name">Fiona</h6>
+                                    <span class="sub-title">Lead Designer, UIdeck</span>
+                                </div>
+                            </div> !-- single testimonial --
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="single-testimonial mt-30 mb-30 text-center">
+                                <div class="testimonial-image">
+                                    <img src="assets/images/author-2.jpg" alt="Author">
+                                </div>
+                                <div class="testimonial-content">
+                                    <p class="text">Stop wasting time and money designing and managing a website that
+                                        doesn’t get results. Happiness guaranteed! Stop wasting time and money designing
+                                        and managing a website that doesn’t get results. Happiness guaranteed!</p>
+                                    <h6 class="author-name">Elon Musk</h6>
+                                    <span class="sub-title">CEO, SpaceX</span>
+                                </div>
+                            </div> !-- single testimonial --
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="single-testimonial mt-30 mb-30 text-center">
+                                <div class="testimonial-image">
+                                    <img src="assets/images/author-4.jpg" alt="Author">
+                                </div>
+                                <div class="testimonial-content">
+                                    <p class="text">Stop wasting time and money designing and managing a website that
+                                        doesn’t get results. Happiness guaranteed! Stop wasting time and money designing
+                                        and managing a website that doesn’t get results. Happiness guaranteed!</p>
+                                    <h6 class="author-name">Fajar Siddiq</h6>
+                                    <span class="sub-title">CEO, MakerFlix</span>
+                                </div>
+                            </div> !-- single testimonial --
+                        </div>
+                    </div> !-- row --
+                </div>
+            </div> !-- row --
+        </div> !-- container --
+    </section> -->
+
+    <!--====== TESTIMONIAL THREE PART ENDS ======-->
+
+    <!--====== CLIENT LOGO PART START ======-->
+
+    <section id="client" class="client-logo-area">
+        <div class="container">
+            <div class="row client-active">
+                <div class="col-lg-3">
+                    <div class="single-client text-center">
+                        <img src="assets/images/client_logo_01.png" alt="Logo">
+                    </div> <!-- single client -->
+                </div>
+                <div class="col-lg-3">
+                    <div class="single-client text-center">
+                        <img src="assets/images/client_logo_02.png" alt="Logo">
+                    </div> <!-- single client -->
+                </div>
+                <div class="col-lg-3">
+                    <div class="single-client text-center">
+                        <img src="assets/images/client_logo_03.png" alt="Logo">
+                    </div> <!-- single client -->
+                </div>
+                <div class="col-lg-3">
+                    <div class="single-client text-center">
+                        <img src="assets/images/client_logo_04.png" alt="Logo">
+                    </div> <!-- single client -->
+                </div>
+                <div class="col-lg-3">
+                    <div class="single-client text-center">
+                        <img src="assets/images/client_logo_05.png" alt="Logo">
+                    </div> <!-- single client -->
+                </div>
+                <div class="col-lg-3">
+                    <div class="single-client text-center">
+                        <img src="assets/images/client_logo_06.png" alt="Logo">
+                    </div> <!-- single client -->
+                </div>
+                <div class="col-lg-3">
+                    <div class="single-client text-center">
+                        <img src="assets/images/client_logo_07.png" alt="Logo">
+                    </div> <!-- single client -->
+                </div>
+                <div class="col-lg-3">
+                    <div class="single-client text-center">
+                        <img src="assets/images/client_logo_08.png" alt="Logo">
+                    </div> <!-- single client -->
+                </div>
+            </div> <!-- row -->
+        </div> <!-- container -->
+    </section>
+
+    <!--====== CLIENT LOGO PART ENDS ======-->
+
+    <!--====== CONTACT TWO PART START ======-->
+
+    <section id="contact" class="contact-area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section-title text-center pb-20">
+                        <h3 class="title">Get in touch</h3>
+                        <p class="text">Please feel free to ask anything!</p>
+                    </div> <!-- section title -->
+                </div>
+            </div> <!-- row -->
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="contact-two mt-50 wow fadeIn" data-wow-duration="1.5s" data-wow-delay="0.2s">
+                        <h4 class="contact-title">Lets talk about the project</h4>
+                        <p class="text">We’ll get back to you shortly and/or schedule a call with our DevOps engineers.</p>
+                        <ul class="contact-info">
+                            <li><i class="lni-money-location"></i>Nairobi, Kenya</li>
+                            <!-- <li><i class="lni-phone-handset"></i> +333 789-321-654</li> -->
+                            <li><i class="lni-envelope"></i>info@immutableops.io</li>
+                        </ul>
+                    </div> <!-- contact two -->
+                </div>
+                <div class="col-lg-6">
+                    <div class="contact-form form-style-one mt-35 wow fadeIn" data-wow-duration="1.5s"
+                        data-wow-delay="0.5s">
+                        <form id="contact-form" action="mailto:info@immutableops.io" method="post">
+                            <div class="form-input mt-15">
+                                <label>Name</label>
+                                <div class="input-items default">
+                                    <input type="text" placeholder="Name" name="name">
+                                    <i class="lni-user"></i>
+                                </div>
+                            </div> <!-- form input -->
+                            <div class="form-input mt-15">
+                                <label>Email</label>
+                                <div class="input-items default">
+                                    <input type="email" placeholder="Email" name="email">
+                                    <i class="lni-envelope"></i>
+                                </div>
+                            </div> <!-- form input -->
+                            <div class="form-input mt-15">
+                                <label>Message</label>
+                                <div class="input-items default">
+                                    <textarea placeholder="Message" name="message"></textarea>
+                                    <i class="lni-pencil-alt"></i>
+                                </div>
+                            </div> <!-- form input -->
+                            <p class="form-message"></p>
+                            <div class="form-input rounded-buttons mt-20">
+                                <button type="submit" class="main-btn rounded-three">Submit</button>
+                            </div> <!-- form input -->
+                        </form>
+                    </div> <!-- contact form -->
+                </div>
+            </div> <!-- row -->
+        </div> <!-- container -->
+    </section>
+
+    <!--====== CONTACT TWO PART ENDS ======-->
+
+    <!--====== FOOTER FOUR PART START ======-->
+
+    <footer id="footer" class="footer-area">
+        <div class="footer-widget">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="footer-link">
+                            <h6 class="footer-title">Company</h6>
+                            <ul>
+                                <li><a href="#about">About</a></li>
+                                <li><a href="#contact">Contact</a></li>
+                                <li><a href="#portfolio">Work</a></li>
+                            </ul>
+                        </div> <!-- footer link -->
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="footer-link">
+                            <h6 class="footer-title">Solutions</h6>
+                            <ul>
+                                <li><a href="#portfolio">DevOps As-A-Service</a></li>
+                                <li><a href="#portfolio">Kubernetes Management & Consulting</a></li>
+                                <li><a href="#portfolio">Cloud Management & Consulting</a></li>
+                            </ul>
+                        </div> <!-- footer link -->
+                    </div>
+                    <!-- div class="col-lg-3 col-sm-6">
+                        <div class="footer-link">
+                            <h6 class="footer-title">Product & Services</h6>
+                            <ul>
+                                <li><a href="#">Products</a></li>
+                                <li><a href="#">Business</a></li>
+                                <li><a href="#">Developer</a></li>
+                            </ul>
+                        </div> !-- footer link --
+                    </div -->
+                    <!-- div class="col-lg-3 col-sm-6">
+                        <div class="footer-link">
+                            <h6 class="footer-title">Help & Support</h6>
+                            <ul>
+                                <li><a href="#">Support Center</a></li>
+                                <li><a href="#">FAQ</a></li>
+                                <li><a href="#">Terms & Conditions</a></li>
+                            </ul>
+                        </div> !-- footer link --
+                    </div -->
+                </div> <!-- row -->
+            </div> <!-- container -->
+        </div> <!-- footer widget -->
+
+        <div class="footer-copyright">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-5">
+                        <div class="copyright text-center text-lg-left mt-10">
+                            <p class="text">Crafted by <a style="color: #C70438" rel="nofollow"
+                                    href="https://immutableops.io/">Immutable Ops</a></p>
+                        </div> <!--  copyright -->
+                    </div>
+                    <div class="col-lg-2">
+                        <div class="footer-logo text-center mt-10">
+                            <a href="index.html"><img src="assets/images/logo-2.png" alt="Logo"></a>
+                        </div> <!-- footer logo -->
+                    </div>
+                    <div class="col-lg-5">
+                        <ul class="social text-center text-lg-right mt-10">
+                            <!-- <li><a href="https://facebook.com/uideckHQ"><i class="lni-facebook-filled"></i></a></li> -->
+                            <li><a href="https://twitter.com/ImmutableOps"><i class="lni-twitter-original"></i></a></li>
+                            <li><a href="https://github.com/immutable-ops"><i class="lni-github-original"></i></a></li>
+                            <!-- <li><a href="https://twitter.com/ImmutableOps"><i class="lni-youtube-original"></i></a></li> -->
+                            <!-- <li><a href="https://instagram.com/uideckHQ"><i class="lni-instagram-original"></i></a></li> -->
+                            <!-- <li><a href="#"><i class="lni-linkedin-original"></i></a></li> -->
+                        </ul> <!-- social -->
+                    </div>
+                </div> <!-- row -->
+            </div> <!-- container -->
+        </div> <!-- footer copyright -->
     </footer>
-    <script>
-      const menu = document.querySelector("button");
-      const links = document.querySelector("nav");
-      menu.hidden = false;
-      function toggleMenu(open) {
-        menu.setAttribute("aria-expanded", String(open));
-        links.classList.toggle("open", open);
-      }
-      menu.onclick = () => toggleMenu(!links.classList.contains("open"));
-      document.addEventListener("click", (event) => {
-        if (!menu.contains(event.target)) toggleMenu(false);
-      });
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && links.classList.contains("open")) {
-          toggleMenu(false);
-          menu.focus();
-        }
-      });
-    </script>
-  </body>
+
+    <!--====== FOOTER FOUR PART ENDS ======-->
+
+    <!--====== BACK TOP TOP PART START ======-->
+
+    <a href="#" class="back-to-top"><i class="lni-chevron-up"></i></a>
+
+    <!--====== BACK TOP TOP PART ENDS ======-->
+
+    <!--====== PART START ======-->
+
+
+
+    <!--====== PART ENDS ======-->
+
+
+
+
+
+
+
+
+
+
+    <!--====== jquery js ======-->
+    <script src="assets/js/vendor/modernizr-3.6.0.min.js"></script>
+    <script src="assets/js/vendor/jquery-1.12.4.min.js"></script>
+
+    <!--====== Bootstrap js ======-->
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+
+    <!--====== Slick js ======-->
+    <script src="assets/js/slick.min.js"></script>
+
+    <!--====== Isotope js ======-->
+    <script src="assets/js/isotope.pkgd.min.js"></script>
+
+    <!--====== Images Loaded js ======-->
+    <script src="assets/js/imagesloaded.pkgd.min.js"></script>
+
+    <!--====== Magnific Popup js ======-->
+    <script src="assets/js/jquery.magnific-popup.min.js"></script>
+
+    <!--====== Scrolling js ======-->
+    <script src="assets/js/scrolling-nav.js"></script>
+    <script src="assets/js/jquery.easing.min.js"></script>
+
+    <!--====== wow js ======-->
+    <script src="assets/js/wow.min.js"></script>
+
+    <!--====== Main js ======-->
+    <script src="assets/js/main.js"></script>
+
+</body>
+
 </html>
