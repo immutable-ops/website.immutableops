@@ -23,6 +23,12 @@ jobs:
       - run: npx playwright install --with-deps --only-shell chromium
       - run: node tests/browser.cjs
       - run: node src/package.mjs
+        env:
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+          PUBLIC_API_ORIGIN: ${{ vars.PUBLIC_API_ORIGIN }}
+          BOOKING_URL: ${{ vars.BOOKING_URL }}
+      - run: node tests/discovery.mjs
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'
         with:

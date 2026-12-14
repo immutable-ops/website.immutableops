@@ -1,0 +1,189 @@
+# ImmutableOps
+
+> ImmutableOps is a technology consultancy based in Nairobi, Kenya. We help teams run critical systems, deploy fraud management platforms and plan AI adoption.
+
+Consultation requests: info@immutableops.io or https://immutableops.io/consultation. Times are in Nairobi time (UTC+03:00). An email draft does not reserve a slot. Do not send confidential or customer data.
+
+## DevSecOps as a Service
+
+https://immutableops.io/devsecops
+
+Catch security issues before deployment with automated checks on every code change. We add code and dependency scans to your CI/CD pipeline and help your team decide which findings should block a release.
+
+Deliverables: A pipeline template, release criteria and a process for recording exceptions.
+
+Engagement: Start with a pipeline review or embed an engineer for rollout.
+
+[Request a consultation](https://immutableops.io/consultation?service=devsecops)
+
+## Kubernetes management
+
+https://immutableops.io/platform
+
+Get help designing your first cluster or hand over day-to-day production operations. We advise on cluster architecture, help teams deploy workloads and provide ongoing support for production Kubernetes environments.
+
+Deliverables: A reference cluster design, workload templates and an upgrade runbook.
+
+Engagement: Choose a platform design workshop or ongoing cluster management.
+
+[Request a consultation](https://immutableops.io/consultation?service=platform)
+
+## Cloud consulting
+
+https://immutableops.io/cloud
+
+Plan a cloud migration and adapt applications to scale as demand changes. We assess application dependencies, plan the order of migration and help build cloud-native services with automated deployments.
+
+Deliverables: A migration sequence, cost baseline and tested rollback checklist.
+
+Engagement: Begin with a workload assessment or plan a phased migration.
+
+[Request a consultation](https://immutableops.io/consultation?service=cloud)
+
+## Fraud management system deployment
+
+https://immutableops.io/fraud
+
+Connect your fraud platform to live transaction data so analysts can review suspicious activity in one place. We map transaction fields, integrate alert queues and test detection rules against sample transactions before a phased rollout.
+
+Deliverables: A field mapping, integration test pack and rollout plan with analyst handover.
+
+Engagement: Start with a vendor integration review or run a deployment pilot.
+
+[Request a consultation](https://immutableops.io/consultation?service=fraud)
+
+## Fractional technology consulting
+
+https://immutableops.io/leadership
+
+Get senior technology advice on a part-time basis when your team needs help making decisions. We work with your leadership team to prioritise investments, compare vendors and turn business goals into a technology roadmap.
+
+Deliverables: A decision register, vendor scorecard and prioritised investment plan.
+
+Engagement: Arrange recurring fractional CTO support or a focused architecture review.
+
+[Request a consultation](https://immutableops.io/consultation?service=leadership)
+
+## AI strategy development
+
+https://immutableops.io/ai
+
+Decide where AI can improve your operations and how to measure the value of a pilot. We assess data readiness and privacy risks, rank use cases by cost and expected benefit, and define success criteria for your first pilot.
+
+Deliverables: A shortlist of use cases, governance checklist and measurable pilot plan.
+
+Engagement: Run an AI strategy workshop or retain an adviser through the pilot.
+
+[Request a consultation](https://immutableops.io/consultation?service=ai)
+
+## Site reliability engineering
+
+https://immutableops.io/sre
+
+Identify where customer journeys fail and define how the team will respond. Map user journeys to service indicators and review recurring incidents.
+
+Deliverables: Service objectives, alert thresholds and an on-call playbook.
+
+Engagement: Reliability review or embedded SRE coaching.
+
+[Request a consultation](https://immutableops.io/consultation?service=sre)
+
+## Technology due diligence
+
+https://immutableops.io/diligence
+
+Understand the engineering risks behind a purchase or partnership. Review architecture, delivery history, ownership and supplier dependencies.
+
+Deliverables: A risk register with evidence gaps and remediation priorities.
+
+Engagement: Time-boxed independent review.
+
+[Request a consultation](https://immutableops.io/consultation?service=diligence)
+
+## Business continuity and disaster recovery
+
+https://immutableops.io/continuity
+
+Plan how to keep critical operations running during an outage. Set recovery time and data loss targets with business owners and rehearse restoration.
+
+Deliverables: A recovery sequence, exercise plan and evidence checklist.
+
+Engagement: Facilitated tabletop exercise or recovery rehearsal.
+
+[Request a consultation](https://immutableops.io/consultation?service=continuity)
+
+## Observability and monitoring
+
+https://immutableops.io/observability
+
+Trace a failed customer request across services without searching every log. Connect metrics, logs and traces, then tune alerts against user impact.
+
+Deliverables: A telemetry design, dashboard and escalation guide.
+
+Engagement: Instrumentation sprint or alert review.
+
+[Request a consultation](https://immutableops.io/consultation?service=observability)
+
+## FinOps and cloud cost optimisation
+
+https://immutableops.io/finops
+
+Find which workloads drive spend and where savings would affect resilience. Attribute usage by team and compare cost per transaction with capacity requirements.
+
+Deliverables: A cost allocation model, budget alerts and ranked savings opportunities.
+
+Engagement: Cost review or monthly optimisation sessions.
+
+[Request a consultation](https://immutableops.io/consultation?service=finops)
+
+## Payments infrastructure consulting
+
+https://immutableops.io/payments
+
+Plan for delayed responses, duplicate messages and settlement exceptions. Map transaction states, review retry behaviour and rehearse reconciliation.
+
+Deliverables: A transaction flow diagram, exception matrix and cutover checklist.
+
+Engagement: Architecture review or integration planning workshop.
+
+[Request a consultation](https://immutableops.io/consultation?service=payments)
+
+## What belongs in a release gate?
+
+https://immutableops.io/insights#guide-devsecops
+
+Start with a failure your team has already seen. Turn it into a reproducible test, then run it against the proposed build and a known bad example.
+
+For the first week, record which changes would have been blocked. Review false positives with the engineers who would fix them. Give each exception an owner and an expiry date.
+
+## Following a transaction across services
+
+https://immutableops.io/insights#guide-payments
+
+Keep the business reference stable across retries. Give each attempt a distinct trace so operations can distinguish a replay from a new transaction.
+
+Draw the request, asynchronous response and settlement paths separately. At each boundary, record who owns a missing acknowledgement and which record resolves the final state.
+
+## What makes a recovery exercise credible?
+
+https://immutableops.io/insights#guide-continuity
+
+A database restore measures only part of an outage. The recovery clock starts with the interruption and ends when the business can complete a verified transaction.
+
+Record detection, escalation, access approval, restoration, routing and reconciliation timestamps. Compare the most recent recovered record with the last acknowledged write. This reveals the actual data gap independently of elapsed time.
+
+## The operational cost of another fraud rule
+
+https://immutableops.io/insights#guide-fraud
+
+A rule that catches additional suspicious activity may also shift work to analysts. Estimate the new review load by multiplying additional daily alerts by median handling time.
+
+Split results by channel and time of day. A manageable daily average can hide a queue that grows throughout the busiest hour. Set a review date before activating the rule.
+
+## Designing an AI pilot with a stopping rule
+
+https://immutableops.io/insights#guide-ai
+
+Name the person who can stop the pilot. Agree which errors require immediate review, which inputs are permitted and when evaluation records will be deleted.
+
+Compare the pilot with the current process on a fixed set of examples. Include incomplete questions and requests outside scope. Record the decision to expand, revise or stop alongside the evidence.

@@ -10,9 +10,10 @@ const fs = require("node:fs");
     page.on("pageerror", (e) => errors.push(e.message));
     const base = pathToFileURL(process.cwd() + "/").href;
     const go = (file) => page.goto(base + file);
+    const { localFile } = await import("../src/discovery.mjs");
     const pages = [
       ...fs.readFileSync("sitemap.xml", "utf8").matchAll(/<loc>(.*?)<\/loc>/g),
-    ].map((m) => new URL(m[1]).pathname.slice(1) || "index.html");
+    ].map((m) => localFile(m[1]));
     for (const width of [320, 390, 768, 1024, 1121, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       for (const file of [320, 1440].includes(width)
@@ -57,6 +58,18 @@ const fs = require("node:fs");
       await quiz.locator("[type=reset]").click();
       assert.equal(await quiz.locator("[role=status]").innerText(), "");
     }
+    await go("payments.html");
+    await page.locator(".flow button").last().click();
+    assert.match(
+      await page.locator(".walk p:visible").innerText(),
+      /settlement records/,
+    );
+    await page.locator(".flow button").first().focus();
+    await page.keyboard.press("Enter");
+    assert.match(
+      await page.locator(".walk p:visible").innerText(),
+      /stable business reference/,
+    );
     await go("consultation.html?service=ai");
     assert.equal(await page.inputValue("[name=topic]"), "ai");
     assert.match(await page.innerText("#mode"), /draft/);

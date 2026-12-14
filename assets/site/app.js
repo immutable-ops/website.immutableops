@@ -126,6 +126,34 @@ for (const form of document.querySelectorAll(".quiz")) {
     result.focus();
   };
 }
+for (const walk of document.querySelectorAll(".walk")) {
+  const buttons = walk.querySelectorAll("button");
+  const notes = walk.querySelectorAll("p");
+  function select(index) {
+    buttons.forEach((button, i) =>
+      button.setAttribute("aria-pressed", i === index),
+    );
+    notes.forEach((note, i) => (note.hidden = i !== index));
+  }
+  buttons.forEach((button, i) => (button.onclick = () => select(i)));
+  select(0);
+}
+function referral() {
+  if (!document.referrer) return "unknown";
+  const host = new URL(document.referrer).hostname;
+  if (host === location.hostname) return "internal";
+  for (const [domain, category] of Object.entries({
+    "chatgpt.com": "chatgpt",
+    "chat.openai.com": "chatgpt",
+    "claude.ai": "claude",
+    "perplexity.ai": "perplexity",
+    "gemini.google.com": "gemini",
+    "copilot.microsoft.com": "copilot",
+  })) {
+    if (host === domain || host.endsWith("." + domain)) return category;
+  }
+  return "other";
+}
 const api = window.immutableApi;
 async function request(path, data) {
   const res = await fetch(api + path, {
@@ -145,10 +173,19 @@ async function request(path, data) {
 }
 if (api && navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl) {
   request("/view", {
+    source: referral(),
     page: location.pathname.split("/").pop() || "index.html",
   }).catch(() => {});
 }
 async function consultation(form) {
+  if (window.bookingURL) {
+    const calendar = document.createElement("a");
+    calendar.href = window.bookingURL;
+    calendar.className = "button";
+    calendar.rel = "noreferrer";
+    calendar.textContent = "Choose a live calendar slot ↗";
+    form.before(calendar);
+  }
   const fields = form.elements;
   const submit = form.querySelector("button");
   const status = form.querySelector("[role=status]");

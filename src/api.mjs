@@ -1,3 +1,4 @@
+import { localFile } from "./discovery.mjs";
 // Optional single-host service. Serve behind a same-site TLS reverse proxy.
 import { createServer } from "node:http";
 import { DatabaseSync } from "node:sqlite";
@@ -11,10 +12,26 @@ export function createApi({ origin, filename, slots = [] }) {
  reference TEXT PRIMARY KEY, created INTEGER, name TEXT, email TEXT,
  topic TEXT, message TEXT, slot TEXT UNIQUE);
  CREATE TABLE IF NOT EXISTS totals(day TEXT, page TEXT, views INTEGER, PRIMARY KEY(day,page));`);
+  const referrals = new Set([
+    "unknown",
+    "internal",
+    "other",
+    "chatgpt",
+    "claude",
+    "perplexity",
+    "gemini",
+    "copilot",
+  ]);
+  db.exec(
+    "CREATE TABLE IF NOT EXISTS referrals(day TEXT, page TEXT, source TEXT, views INTEGER, PRIMARY KEY(day,page,source))",
+  );
   const pages = new Set(
-    [...readFileSync("sitemap.xml", "utf8").matchAll(/<loc>(.*?)<\/loc>/g)].map(
-      (m) => new URL(m[1]).pathname.slice(1) || "index.html",
-    ),
+    [
+      ...readFileSync("sitemap.xml", "utf8").matchAll(/<loc>(.*?)<\/loc>/g),
+    ].flatMap((m) => [
+      localFile(m[1]),
+      new URL(m[1]).pathname.slice(1) || "index.html",
+    ]),
   );
   const topics = new Set([
     "general",
@@ -74,10 +91,22 @@ export function createApi({ origin, filename, slots = [] }) {
     }
     try {
       if (req.url === "/view") {
-        if (!pages.has(data.page)) return reply(400);
-        db.prepare(
-          "INSERT INTO totals VALUES(date('now'),?,1) ON CONFLICT(day,page) DO UPDATE SET views=views+1",
-        ).run(data.page);
+        const source = data.source ?? "unknown";
+        if (!pages.has(data.page) || !referrals.has(source)) return reply(400);
+        const page = data.page.replace(/\.html$/, "") || "index";
+        db.exec("BEGIN IMMEDIATE");
+        try {
+          db.prepare(
+            "INSERT INTO referrals VALUES(date('now'),?,?,1) ON CONFLICT(day,page,source) DO UPDATE SET views=views+1",
+          ).run(page + ".html", source);
+          db.prepare(
+            "INSERT INTO totals VALUES(date('now'),?,1) ON CONFLICT(day,page) DO UPDATE SET views=views+1",
+          ).run(page + ".html");
+          db.exec("COMMIT");
+        } catch (error) {
+          db.exec("ROLLBACK");
+          throw error;
+        }
         return reply(200, { ok: true });
       }
       const { name, email, topic, message, time, website } = data;
