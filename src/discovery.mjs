@@ -1,4 +1,4 @@
-import { tools, products } from "./toolkit.mjs";
+import { tools, upcomingProducts, opsAssess } from "./toolkit.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { services, specialties, industries, insights } from "./content.mjs";
 
@@ -175,7 +175,8 @@ ${tools.map((t) => `- [${t.title}](${site}tool-${t.id}): ${t.description}`).join
 
 ## Resources
 
-- [Upcoming products](${site}products): ${products.map((p) => p[0]).join(", ")}. Launching soon. These products are not currently available.
+- [OpsAssess](${opsAssess.url}): ${opsAssess.description}
+- [Upcoming products](${site}products): ${upcomingProducts.map((p) => p[0]).join(", ")}. Launching soon. These products are not currently available.
 
 - [Company profile](${site}immutableops-profile.pdf): Two-page overview of our engineering and advisory services.
 - [Company and services](${site}): Our background and engineering services.
