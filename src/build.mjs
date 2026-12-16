@@ -1,3 +1,4 @@
+import { opsAssess } from "./toolkit.mjs";
 import { toolPages } from "./tool-pages.mjs";
 import { steps } from "./walkthrough.mjs";
 import {
@@ -122,7 +123,8 @@ page(
 <div class="status">24/7 production support</div>
 <h1>Engineering secure, resilient and <span>intelligent systems.</span></h1>
 <p>From DevSecOps and cloud infrastructure to fraud management and AI strategy, we help organisations modernise, secure and scale their technology.</p>
-<div class="actions">${link("#services", "Explore services ↓", "button")}${link("tools.html", "Free tools →", "button light")}</div></div>
+<div class="actions">${link("#services", "Explore services ↓", "button")}${link("tools.html", "Free tools →", "button light")}</div>
+<a class="more" href="${opsAssess.url}">Open OpsAssess ↗</a></div>
 <img class="platform" src="assets/site/platform.svg" width="640" height="540" alt=""></div></section>
 <section class="wrap ecosystem" id="client"><small>Technology ecosystem</small>
 <div class="filters">${list(technologies, ([name], i) => `<button type="button" aria-pressed="${i === 0}" data-topic="${i}">${name}</button>`)}</div>
@@ -211,7 +213,8 @@ section(
   "Self-assessments",
   "Technology readiness assessments",
   "Choose a topic and answer five questions. Each consistent practice earns two points, a partial practice earns one and a missing practice earns zero. Results stay in this browser session.",
-  `<noscript>Enable JavaScript to calculate your score.</noscript><div class="filters">${list(Object.keys(checks), (key) => link("#" + key, key))}</div>
+  `<a class="more" href="${opsAssess.url}">Open OpsAssess for a full assessment ↗</a>
+<noscript>Enable JavaScript to calculate your score.</noscript><div class="filters">${list(Object.keys(checks), (key) => link("#" + key, key))}</div>
 ${list(
   Object.entries(checks),
   ([

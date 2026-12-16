@@ -1,4 +1,4 @@
-import { tools, products } from "./toolkit.mjs";
+import { tools, upcomingProducts, opsAssess } from "./toolkit.mjs";
 
 const icons = {
   Reliability: "M2 12h5l3-9 4 18 3-9h5",
@@ -47,7 +47,7 @@ export function toolPages(page) {
  <div class="filters tool-filters">${["All", ...Object.keys(icons)].map((name) => `<button type="button" data-filter="${name}" aria-pressed="${name === "All"}">${name}</button>`).join("")}</div>
  <div class="counts"><div role="status" id="match-count">${directory.length} tools</div><button type="button" id="clear-search">Clear filters</button></div>
  <div class="cards library">${directory.map((t) => `<article data-group="${t.group}"><a href="${t.url || route(t.id)}"><div class="tool-label">${glyph(t.group)}<small>${t.group}</small></div><h2>${t.title}</h2><p>${t.description}</p><span>Open tool →</span></a></article>`).join("")}</div>
- <p class="crosslink"><a class="more" href="products.html">Explore upcoming products →</a></p>`,
+ <p class="crosslink"><a class="more" href="products.html">Explore our products →</a></p>`,
   );
   for (const t of tools) {
     const register = t.group === "Registers";
@@ -83,10 +83,11 @@ export function toolPages(page) {
   }
   page(
     "products.html",
-    "Products launching soon",
-    "Preview upcoming ImmutableOps products for technology assessments, operations, resilience and risk management.",
+    "OpsAssess and upcoming products",
+    opsAssess.description,
     `
- <section class="tool-intro"><div><small>Launching soon</small><h1>Our <span>products.</span></h1><p>We’re planning tools for engineering and operations teams. Try the related free tools while you wait.</p></div><a class="button" href="tools.html">Browse free tools →</a></section>
- <div class="cards previews">${products.map(([name, desc, id, label]) => `<article><small>Launching soon</small><h2>${name}</h2><p>${desc}</p>${id ? `<a class="more" href="${route(id)}">Free tool · ${label} →</a>` : '<a class="more" href="payments.html">Payments consulting →</a>'}</article>`).join("")}</div>`,
+ <section class="tool-intro"><div><small>Available now</small><h1>Ops<span>Assess</span></h1><p>${opsAssess.description}</p></div><a class="button" href="${opsAssess.url}">Open OpsAssess ↗</a></section>
+ <h2>Upcoming products</h2>
+ <div class="cards previews">${upcomingProducts.map(([name, desc, id, label]) => `<article><small>Launching soon</small><h2>${name}</h2><p>${desc}</p>${id ? `<a class="more" href="${route(id)}">Free tool · ${label} →</a>` : '<a class="more" href="payments.html">Payments consulting →</a>'}</article>`).join("")}</div>`,
   );
 }

@@ -40,7 +40,8 @@ Consultation requests: info@immutableops.io or https://immutableops.io/consultat
 
 ## Resources
 
-- [Upcoming products](https://immutableops.io/products): OpsAssess, OpsAudit, OpsDR, OpsWatch, OpsPulse, OpsCost, OpsRunbook, OpsIncident, OpsReconcile, OpsAI. Launching soon. These products are not currently available.
+- [OpsAssess](https://assess.immutableops.io/): Assess your technology readiness, identify gaps and prioritise improvements with OpsAssess.
+- [Upcoming products](https://immutableops.io/products): OpsAudit, OpsDR, OpsWatch, OpsPulse, OpsCost, OpsRunbook, OpsIncident, OpsReconcile, OpsAI. Launching soon. These products are not currently available.
 
 - [Company profile](https://immutableops.io/immutableops-profile.pdf): Two-page overview of our engineering and advisory services.
 - [Company and services](https://immutableops.io/): Our background and engineering services.

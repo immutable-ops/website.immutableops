@@ -295,13 +295,11 @@ export const tools = [
   fields,
   note,
 }));
-export const products = [
-  [
-    "OpsAssess",
-    "Compare technology readiness across teams, track changes over time and turn findings into improvement plans.",
-    "assessments",
-    "Readiness assessments",
-  ],
+export const opsAssess = {
+  url: "https://assess.immutableops.io/",
+  description: "Assess your technology readiness, identify gaps and prioritise improvements with OpsAssess.",
+};
+export const upcomingProducts = [
   [
     "OpsAudit",
     "Maintain control registers, collect evidence and follow up on audit findings before deadlines.",

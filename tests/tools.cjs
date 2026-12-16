@@ -1,15 +1,22 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 module.exports = async function checkTools(page, go) {
-  const { tools, products } = await import("../src/toolkit.mjs");
+  const { tools, upcomingProducts } = await import("../src/toolkit.mjs");
   await page.setViewportSize({ width: 1440, height: 900 });
   await go("products.html");
   assert.equal(
     await page
       .locator(".previews article small", { hasText: "Launching soon" })
       .count(),
-    products.length,
+    upcomingProducts.length,
   );
+  assert.equal(upcomingProducts.length, 9);
+  for (const file of ["index.html", "products.html", "assessments.html"]) {
+    await go(file);
+    const link = page.getByRole("link", { name: /Open OpsAssess/ });
+    assert(await link.isVisible());
+    assert.equal(await link.getAttribute("href"), "https://assess.immutableops.io/");
+  }
   await go("tools.html");
   await page.fill("#tool-search", "Kubernetes");
   assert.equal(await page.locator("[data-group]:visible").count(), 1);
